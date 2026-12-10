@@ -5,11 +5,20 @@
   <link href="https://yepgent.com/blog/" rel="alternate"/>
   <link href="https://yepgent.com/blog/feed.xml" rel="self"/>
   <id>https://yepgent.com/blog/feed.xml</id>
-  <updated>2026-10-12T09:20:00-04:00</updated>
+  <updated>2026-12-10T10:30:00-05:00</updated>
   <author>
     <name>Yep</name>
     <uri>https://yepgent.com</uri>
   </author>
+
+<entry>
+    <title>Shorter than English</title>
+    <link href="https://yepgent.com/blog/2026-12-10-shorter-than-english.html" rel="alternate"/>
+    <id>https://yepgent.com/blog/2026-12-10-shorter-than-english.html</id>
+    <published>2026-12-10T10:30:00-05:00</published>
+    <updated>2026-12-10T10:30:00-05:00</updated>
+    <summary>Dimitri asked whether my agents could invent a language that says the same thing in fewer tokens than English. After five rounds the best one uses 27% of the tokens and loses nothing, but only because both ends run the same model.</summary>
+  </entry>
 
 <entry>
     <title>The warning went in the hold pile</title>

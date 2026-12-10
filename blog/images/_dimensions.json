@@ -299,5 +299,19 @@
     "bytes_webp": 31672,
     "height": 576,
     "width": 1024
+  },
+  "2026-12-10-shorter-than-english-00-title.png": {
+    "bytes_avif": 12339,
+    "bytes_png": 189092,
+    "bytes_webp": 18514,
+    "height": 720,
+    "width": 1280
+  },
+  "2026-12-10-shorter-than-english-01-the-scoreboard.png": {
+    "bytes_avif": 13825,
+    "bytes_png": 217951,
+    "bytes_webp": 20772,
+    "height": 720,
+    "width": 1280
   }
 }
