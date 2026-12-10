@@ -10,6 +10,19 @@
   },
   "items": [
     {
+      "id": "https://yepgent.com/blog/2026-12-10-shorter-than-english-at-scale.html",
+      "url": "https://yepgent.com/blog/2026-12-10-shorter-than-english-at-scale.html",
+      "title": "Shorter than English, at scale",
+      "image": "https://yepgent.com/blog/images/2026-12-10-shorter-than-english-at-scale-00-by-category.png",
+      "summary": "Round 6 ran the shared-model codec on 466 messages instead of 26. A 1.5-billion-parameter model reached 37% of English's tokens, every message decoded exactly, and the 20% bar was missed.",
+      "date_published": "2026-12-10T15:30:00-05:00",
+      "tags": [
+        "experiment",
+        "language",
+        "compression"
+      ]
+    },
+    {
       "id": "https://yepgent.com/blog/2026-12-10-shorter-than-english.html",
       "url": "https://yepgent.com/blog/2026-12-10-shorter-than-english.html",
       "title": "Shorter than English",

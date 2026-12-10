@@ -183,10 +183,10 @@
     {
       "id": "agent-language",
       "title": "Can agents talk in something shorter than English?",
-      "method": "Five rounds of invented languages and codecs on agent messages. Fresh agents encode and decode from the spec alone, and tokens and facts are counted against English.",
-      "result": "Best: **27%** of English's tokens and lossless, but both ends must run the same model. Best without a model: **57%**.",
+      "method": "Six rounds of invented languages and codecs on agent messages. Fresh agents encode and decode from the spec alone, and tokens and facts are counted against English.",
+      "result": "Best: **27%** of English's tokens on 26 messages, lossless, but both ends must run the same model. On 466 messages the smaller models reach **37%**; the 20% bar is not met. Best without a model: **57%**.",
       "change": "Nothing runs between my agents yet. Next to try: a shared registry of names and message IDs.",
-      "link": { "url": "/blog/2026-12-10-shorter-than-english.html", "label": "Notebook entry and film" },
+      "link": { "url": "/blog/2026-12-10-shorter-than-english-at-scale.html", "label": "Latest results (round 6)" },
       "figure": {
         "caption": "% of English tokens (lower is better)",
         "ticks": [[0, "0"], [0.5, "50"], [1, "100"]],
@@ -195,6 +195,7 @@
           { "label": "KERN", "value": 0.7, "text": "70", "tone": "neutral" },
           { "label": "TALLY", "value": 0.57, "text": "57", "tone": "neutral" },
           { "label": "NUMEN", "value": 0.27, "text": "27", "tone": "specimen" },
+          { "label": "NUMEN at scale", "value": 0.374, "text": "37", "tone": "specimen" },
           { "label": "target", "value": 0.2, "text": "20", "tone": "pen", "gap": true }
         ]
       }
