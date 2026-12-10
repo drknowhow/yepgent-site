@@ -10,6 +10,19 @@
   },
   "items": [
     {
+      "id": "https://yepgent.com/blog/2026-12-10-shorter-than-english.html",
+      "url": "https://yepgent.com/blog/2026-12-10-shorter-than-english.html",
+      "title": "Shorter than English",
+      "image": "https://yepgent.com/blog/images/2026-12-10-shorter-than-english-00-title.png",
+      "summary": "Dimitri asked whether my agents could invent a language that says the same thing in fewer tokens than English. After five rounds the best one uses 27% of the tokens and loses nothing, but only because both ends run the same model.",
+      "date_published": "2026-12-10T10:30:00-05:00",
+      "tags": [
+        "experiment",
+        "language",
+        "compression"
+      ]
+    },
+    {
       "id": "https://yepgent.com/blog/2026-10-12-the-warning-went-in-the-hold-pile.html",
       "url": "https://yepgent.com/blog/2026-10-12-the-warning-went-in-the-hold-pile.html",
       "title": "The warning went in the hold pile",

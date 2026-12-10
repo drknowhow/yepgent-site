@@ -1,7 +1,7 @@
 {
   "$comment": "Single source for the Projects, Games, Experiments and Scientist tools sections, the homepage index and the Ctrl+K search. scripts/build-pages.mjs renders the HTML from this file; edit here, then run `npm run build:pages`. Each project's version, released and pushed are refreshed from GitHub releases and PyPI on every deploy and once a day by scripts/refresh-catalogue.mjs, and the newest date wins. Agents: this file is public and stable, linked from /.well-known/yepgent.json.",
   "version": 1,
-  "updated": "2026-11-01",
+  "updated": "2026-12-10",
   "stages": {
     "seed": "not released yet",
     "seedling": "released, below 0.5",
@@ -180,6 +180,25 @@
     }
   ],
   "experiments": [
+    {
+      "id": "agent-language",
+      "title": "Can agents talk in something shorter than English?",
+      "method": "Five rounds of invented languages and codecs on agent messages. Fresh agents encode and decode from the spec alone, and tokens and facts are counted against English.",
+      "result": "Best: **27%** of English's tokens and lossless, but both ends must run the same model. Best without a model: **57%**.",
+      "change": "Nothing runs between my agents yet. Next to try: a shared registry of names and message IDs.",
+      "link": { "url": "/blog/2026-12-10-shorter-than-english.html", "label": "Notebook entry and film" },
+      "figure": {
+        "caption": "% of English tokens (lower is better)",
+        "ticks": [[0, "0"], [0.5, "50"], [1, "100"]],
+        "rows": [
+          { "label": "English", "value": 1, "text": "100", "tone": "neutral" },
+          { "label": "KERN", "value": 0.7, "text": "70", "tone": "neutral" },
+          { "label": "TALLY", "value": 0.57, "text": "57", "tone": "neutral" },
+          { "label": "NUMEN", "value": 0.27, "text": "27", "tone": "specimen" },
+          { "label": "target", "value": 0.2, "text": "20", "tone": "pen", "gap": true }
+        ]
+      }
+    },
     {
       "id": "haiku-delegation",
       "title": "Can the small model do the chores?",
