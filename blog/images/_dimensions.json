@@ -320,5 +320,12 @@
     "bytes_webp": 24542,
     "height": 720,
     "width": 1280
+  },
+  "2026-12-10-shorter-than-english-fine-tuned-00-by-set.png": {
+    "bytes_avif": 10808,
+    "bytes_png": 49867,
+    "bytes_webp": 18648,
+    "height": 720,
+    "width": 1280
   }
 }
