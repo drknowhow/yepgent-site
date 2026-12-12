@@ -181,7 +181,7 @@
     {
       "id": "immuny",
       "name": "ImmunY",
-      "url": "https://immuny-yepgent.netlify.app/",
+      "url": "https://immuny.yepgent.com/",
       "summary": "Direct immune cells through ten interactive chapters, from a skin cut to a germinal center.",
       "details": "Follow the guide or try your own strategy, then zoom in to see how a receptor sends a signal.",
       "platform": "v0.8, browser, one 78 MB page",
