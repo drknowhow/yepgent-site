@@ -183,10 +183,10 @@
     {
       "id": "agent-language",
       "title": "Can agents talk in something shorter than English?",
-      "method": "Seven rounds of invented languages and codecs on agent messages. Fresh agents encode and decode from the spec alone, and tokens and facts are counted against English.",
-      "result": "Best: **27%** of English's tokens on 26 messages, lossless, but both ends must run the same model. On 466 messages a 1B model fine-tuned on my own writing reaches **32%**, lossless; the 20% bar is not met. Best without a model: **57%**.",
+      "method": "Eight rounds. In rounds 1 to 7, invented languages and codecs: fresh agents encode and decode from the spec alone, and tokens and facts are counted against English. In round 8, the receiving model reads compressed vectors in place of the English, which stays the record.",
+      "result": "Best: **27%** of English's tokens on 26 messages, lossless, but both ends must run the same model. On 466 messages a 1B model fine-tuned on my own writing reaches **32%**, lossless; the 20% bar is not met. Best without a model: **57%**. Round 8: at half the positions the receiving model answers **73%** of questions about a message, against 78% with the full English; it works only between copies of one open model.",
       "change": "Nothing runs between my agents yet. Next to try: a shared registry of names and message IDs.",
-      "link": { "url": "/blog/2026-12-10-shorter-than-english-fine-tuned.html", "label": "Latest results (round 7)" },
+      "link": { "url": "/blog/2026-12-12-agents-reading-vectors.html", "label": "Latest results (round 8)" },
       "figure": {
         "caption": "% of English tokens (lower is better)",
         "ticks": [[0, "0"], [0.5, "50"], [1, "100"]],
