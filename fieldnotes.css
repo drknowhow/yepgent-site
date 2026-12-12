@@ -211,6 +211,7 @@ figcaption b { font-weight: 500; color: var(--ink); }
 .figs .art { aspect-ratio: 16 / 10; max-width: 100%; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: var(--sheet); padding: 10px; transition: transform .35s cubic-bezier(.2, .6, .2, 1); }
 .figs a.game:hover .art { transform: translateY(-3px) rotate(-.3deg); }
 .figs svg { width: 100%; height: 100%; display: block; }
+.figs .art img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 2px; }
 .figs h3 { font: 400 1.9rem/1 var(--serif); margin: 0; }
 .figs p { margin: 0; color: color-mix(in oklab, var(--ink) 78%, transparent); }
 .figs .go { font: 500 .8rem/1 var(--mono); color: var(--specimen); }

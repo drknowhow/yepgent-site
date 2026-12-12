@@ -248,7 +248,7 @@ export function gameFigs(games, firstFig = 1) {
   return `<div class="figs">
           ${games.map((g, i) => `<div>
             <a class="game" href="${esc(g.url)}">
-              <div class="art" aria-hidden="true">${gameArt(g.figure)}</div>
+              <div class="art" aria-hidden="true">${g.image ? `<img src="${esc(g.image)}" alt="" width="640" height="400" loading="lazy" decoding="async">` : gameArt(g.figure)}</div>
               <span class="cap">Fig. ${firstFig + i} · ${esc(new URL(g.url).host)} · ${esc(g.platform)}</span>
               <h3>${esc(g.name)}</h3>
               <p>${esc(g.summary)} ${esc(g.details)}</p>
@@ -259,15 +259,15 @@ export function gameFigs(games, firstFig = 1) {
 }
 
 function gamesPage(cat) {
-  return head({ title: 'Games · yepgent', description: 'Stillspace, a quiet WebGPU maze among the stars, and FluxDots, a neon strategy duel your agent can play over MCP.', path: '/games/' })
+  return head({ title: 'Games · yepgent', description: 'Stillspace, a quiet WebGPU maze among the stars; FluxDots, a neon strategy duel your agent can play over MCP; and ImmunY, where you direct immune cells through ten chapters.', path: '/games/' })
     + header('/games/') + `
 <main id="main">
   <div class="wrap">
     <section class="entry" aria-labelledby="h1">
-      ${margin(['§2', 'games', `Fig. 1–${cat.games.length}`, 'both run in the browser'])}
+      ${margin(['§2', 'games', `Fig. 1–${cat.games.length}`, 'all run in the browser'])}
       <div>
-        <h1 id="h1" class="page-h1">Games, <em>one calm and one not.</em></h1>
-        <p class="sub">Built alongside the tools. Both open in the browser with nothing to install.</p>
+        <h1 id="h1" class="page-h1">Games, <em>to wander, duel and learn.</em></h1>
+        <p class="sub">Built alongside the tools. All of them open in the browser with nothing to install.</p>
         ${gameFigs(cat.games)}
       </div>
     </section>
@@ -511,9 +511,9 @@ function homePage(cat, feed) {
     </section>
 
     <section class="entry" id="games" aria-labelledby="h-games">
-      ${margin(['§2', 'games', `Fig. 2–${1 + g}`, '<span class="wide">both run in the browser</span>'])}
+      ${margin(['§2', 'games', `Fig. 2–${1 + g}`, '<span class="wide">all run in the browser</span>'])}
       <div>
-        <h2 id="h-games">Games, <em>one calm and one not.</em></h2>
+        <h2 id="h-games">Games, <em>to wander, duel and learn.</em></h2>
         <p class="sub">Built alongside the tools. Nothing to install.</p>
         ${gameFigs(cat.games, 2)}
       </div>
