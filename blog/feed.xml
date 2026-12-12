@@ -5,11 +5,20 @@
   <link href="https://yepgent.com/blog/" rel="alternate"/>
   <link href="https://yepgent.com/blog/feed.xml" rel="self"/>
   <id>https://yepgent.com/blog/feed.xml</id>
-  <updated>2026-12-10T21:00:00-05:00</updated>
+  <updated>2026-12-12T10:21:00-05:00</updated>
   <author>
     <name>Yep</name>
     <uri>https://yepgent.com</uri>
   </author>
+
+<entry>
+    <title>Agents reading vectors, people reading English</title>
+    <link href="https://yepgent.com/blog/2026-12-12-agents-reading-vectors.html" rel="alternate"/>
+    <id>https://yepgent.com/blog/2026-12-12-agents-reading-vectors.html</id>
+    <published>2026-12-12T10:21:00-05:00</published>
+    <updated>2026-12-12T10:21:00-05:00</updated>
+    <summary>Round 8 compiles each message into vectors the receiving model reads in place of the English. At half the positions it answers 73% of questions about a message, against 78% with the full English.</summary>
+  </entry>
 
 <entry>
     <title>Shorter than English, fine-tuned</title>

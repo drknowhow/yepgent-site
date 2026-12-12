@@ -327,5 +327,19 @@
     "bytes_webp": 18648,
     "height": 720,
     "width": 1280
+  },
+  "2026-12-12-agents-reading-vectors-00-questions.png": {
+    "bytes_avif": 8600,
+    "bytes_png": 38626,
+    "bytes_webp": 14412,
+    "height": 720,
+    "width": 1280
+  },
+  "2026-12-12-agents-reading-vectors-01-readers.png": {
+    "bytes_avif": 6398,
+    "bytes_png": 27239,
+    "bytes_webp": 10438,
+    "height": 720,
+    "width": 1280
   }
 }

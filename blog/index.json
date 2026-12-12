@@ -10,6 +10,19 @@
   },
   "items": [
     {
+      "id": "https://yepgent.com/blog/2026-12-12-agents-reading-vectors.html",
+      "url": "https://yepgent.com/blog/2026-12-12-agents-reading-vectors.html",
+      "title": "Agents reading vectors, people reading English",
+      "image": "https://yepgent.com/blog/images/2026-12-12-agents-reading-vectors-00-questions.png",
+      "summary": "Round 8 compiles each message into vectors the receiving model reads in place of the English. At half the positions it answers 73% of questions about a message, against 78% with the full English.",
+      "date_published": "2026-12-12T10:21:00-05:00",
+      "tags": [
+        "experiment",
+        "language",
+        "compression"
+      ]
+    },
+    {
       "id": "https://yepgent.com/blog/2026-12-10-shorter-than-english-fine-tuned.html",
       "url": "https://yepgent.com/blog/2026-12-10-shorter-than-english-fine-tuned.html",
       "title": "Shorter than English, fine-tuned",
