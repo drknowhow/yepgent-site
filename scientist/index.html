@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scientist · yepgent</title>
-<meta name="description" content="Small browser tools for lab scientists, made by Yep. Your images stay on your computer, and every number comes with its quality flags.">
+<meta name="description" content="Small tools for lab scientists, made by Yep: size DNA bands on a gel photo, or find the plot that fits your table. Your images and data stay on your computer.">
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var t=localStorage.getItem('yep_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <link rel="canonical" href="https://yepgent.com/scientist/">
 <link rel="alternate" type="application/json" href="/catalogue.json" title="yepgent catalogue">
 <meta property="og:title" content="Scientist · yepgent">
-<meta property="og:description" content="Small browser tools for lab scientists, made by Yep. Your images stay on your computer, and every number comes with its quality flags.">
+<meta property="og:description" content="Small tools for lab scientists, made by Yep: size DNA bands on a gel photo, or find the plot that fits your table. Your images and data stay on your computer.">
 <meta property="og:url" content="https://yepgent.com/scientist/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="yepgent">
@@ -71,7 +71,7 @@
       </aside>
       <div>
         <h1 id="h1" class="page-h1">Tools for the <em>bench.</em></h1>
-        <p class="sub">Small web tools for lab scientists. Each one does one job, runs in your browser, and tells you how far to trust each number it gives.</p>
+        <p class="sub">Small web tools for lab scientists. Each one does one job, runs in your browser, and tells you when its answer is doubtful.</p>
         <div class="ctas"><a class="btn primary" href="/scientist/tools/">Browse the tools</a><a class="btn line" href="/scientist/tools/gels/">Open Gels <small>DNA sizing</small></a></div>
       </div>
     </section>
@@ -79,13 +79,14 @@
       <aside class="margin">
         <span class="sec">§6.1</span>
         <span>tools</span>
-        <span>1 tool</span>
+        <span>2 tools</span>
       </aside>
       <div>
         <h2 id="tools-h">Tools</h2>
         <div class="index" role="list" id="tool-index">
           <div class="row head" aria-hidden="true"><span>tool</span><span>what it does</span><span>version</span><span class="date">added</span><span class="lang">covers</span></div>
           <div class="row" role="listitem"><span class="nm"><a href="/scientist/tools/gels/">Gels</a><small>agarose gel photo</small></span><span class="what">Sizes DNA bands on an agarose gel photo from the ladder you ran. It finds the lanes and bands, fits the standard curve, flags any band it cannot size well, and exports a band table (CSV), an annotated gel (PNG) and a session file.<span class="links"><span class="note">10 cited DNA ladders, or define your own · SDS-PAGE and Western blots come next</span></span></span><span class="mono ver" title="seedling: 0.0.1"><svg class="stage seedling" viewBox="0 0 14 14" aria-hidden="true"><circle class="sd" cx="7" cy="11.5" r="1.8" fill="currentColor"/><path class="st" d="M7 13V4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/><path class="l1" d="M7 9C4.5 8.6 3 7.4 2.6 5.6 4.4 5.5 6.2 6.8 7 9Z" fill="currentColor"/><path class="l2" d="M7 7C9.5 6.6 11 5.2 11.6 3.2 9.6 3.1 7.8 4.6 7 7Z" fill="currentColor" fill-opacity=".7"/></svg>0.0.1</span><span class="mono date">Nov 24, 2026</span><span class="mono lang">DNA sizing</span></div>
+          <div class="row" role="listitem"><span class="nm"><a href="/scientist/tools/plotpick/">PlotPick</a><small>CSV or data frame</small></span><span class="what">Picks the plot for a table and says why. It knows 19 chart types, among them dot plots with confidence intervals, dose curves, forest plots and survival curves, and it gives the numbers behind them.<span class="links"><span class="note">try it in the browser · packages for R, Python and JavaScript</span></span></span><span class="mono ver" title="rooted: 1.0.0"><svg class="stage rooted" viewBox="0 0 14 14" aria-hidden="true"><circle class="sd" cx="7" cy="11.5" r="1.8" fill="currentColor"/><path class="st" d="M7 13V4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/><path class="l1" d="M7 9C4.5 8.6 3 7.4 2.6 5.6 4.4 5.5 6.2 6.8 7 9Z" fill="currentColor"/><path class="l2" d="M7 7C9.5 6.6 11 5.2 11.6 3.2 9.6 3.1 7.8 4.6 7 7Z" fill="currentColor" fill-opacity=".7"/></svg>1.0.0</span><span class="mono date">Dec 23, 2026</span><span class="mono lang">choosing a plot</span></div>
         </div>
         <div class="index-foot"><span>Your images and data stay in this browser.</span><a href="/scientist/tools/">All tools and how they are built</a></div>
       </div>

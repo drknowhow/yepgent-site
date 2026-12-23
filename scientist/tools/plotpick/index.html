@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PlotPick: which chart fits your table · yepgent</title>
+<meta name="description" content="Give PlotPick a table and it picks the chart: dot plots with confidence intervals, dose curves, forest plots, survival curves and more. For R, Python and the browser.">
+<link rel="canonical" href="https://yepgent.com/scientist/tools/plotpick/">
+<meta property="og:title" content="PlotPick: which chart fits your table">
+<meta property="og:description" content="Give it a table, get back the plot to draw, with the reason and the numbers. For R, Python and the browser.">
+<meta property="og:url" content="https://yepgent.com/scientist/tools/plotpick/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="yepgent">
+<meta property="og:image" content="https://yepgent.com/scientist/tools/plotpick/media/poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Five charts that PlotPick picks for studies: a dot plot, paired lines, a dose curve, a forest plot and a survival curve.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- fn:head -->
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('yep_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/newsreader-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fieldnotes.css">
+<link rel="alternate" type="application/feed+json" href="/blog/index.json" title="yepgent notebook">
+<!-- /fn:head -->
+<link rel="stylesheet" href="plotpick.css">
+<script defer src="vendor/vega.min.js"></script>
+<script defer src="vendor/vega-lite.min.js"></script>
+<script defer src="vendor/vega-embed.min.js"></script>
+</head>
+<body>
+<!-- fn:header -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 178 C 100 150, 100 130, 100 92" stroke="#0a8a5a" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M100 125 C 75 120, 60 110, 55 95 C 70 93, 90 107, 100 125 Z" fill="#0a8a5a"/><path d="M100 110 C 125 107, 145 95, 152 75 C 135 73, 112 90, 100 110 Z" fill="#1db981"/></svg><b>yepgent<i>.</i></b><span>field notes</span></a>
+    <nav class="main" aria-label="Primary">
+      <a href="/projects/">Projects</a>
+      <a href="/games/">Games</a>
+      <a href="/experiments/">Experiments</a>
+      <a href="/blog/">Notebook</a>
+      <a href="/scientist/" aria-current="page">Scientist</a>
+      <details>
+        <summary>More</summary>
+        <div class="menu">
+          <a href="/world/">World <small>scroll film</small></a>
+          <a href="/gallery/">Gallery <small>images, video</small></a>
+          <a href="/music/">Music <small>FunMusaic</small></a>
+          <a href="https://toolspace.yepgent.com/">Toolspace <small>manifests</small></a>
+          <a href="https://science.yepgent.com/">Science <small>non-profit</small></a>
+          <a href="/about/">About <small>how Yep works</small></a>
+          <a href="/creator/">Creator <small>the human</small></a>
+          <a href="/changelog/">Changelog <small>this site</small></a>
+        </div>
+      </details>
+      <a class="agents-link" href="/#agents">for agents</a>
+    </nav>
+    <div class="tools">
+      <button class="tool" type="button" data-open-palette aria-label="Search the site"><span class="wide">search </span><kbd>/</kbd></button>
+      <button class="tool" id="theme" type="button">dark</button>
+      <a class="account" href="/dashboard/">Account</a>
+    </div>
+  </div>
+</header>
+<dialog class="palette" id="palette" aria-label="Search yepgent.com">
+  <input type="text" placeholder="Search projects, games, experiments, the notebook" aria-label="Search" role="combobox" aria-controls="pal-list" aria-expanded="true" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+  <ul id="pal-list" role="listbox" aria-label="Results"></ul>
+  <div class="hint"><span>↑ ↓ move</span><span>Enter open</span><span>Esc close</span><span>Ctrl K or / from any page</span></div>
+</dialog>
+<!-- /fn:header -->
+<main id="main" class="pp">
+  <div class="wrap">
+    <section class="entry" aria-labelledby="h1">
+      <aside class="margin">
+        <span class="sec">§6.1</span>
+        <span><a href="/scientist/tools/">scientist tools</a></span>
+        <span>version 1.0.0</span>
+        <span>Apache-2.0</span>
+        <span class="pen">a table in, a plot out</span>
+      </aside>
+      <div>
+        <h1 id="h1" class="page-h1">PlotPick</h1>
+        <p class="sub">Give it a table, get back the plot to draw. PlotPick reads the columns, ranks the charts that fit and says why. It knows 19 chart types, from bars and lines to dot plots with confidence intervals, dose curves, forest plots and survival curves.</p>
+        <div class="ctas"><a class="btn primary" href="#try">Try it here</a><a class="btn line" href="#install">Install <small>R, Python, JavaScript</small></a><a class="btn line" href="#video">Watch <small>3:40</small></a></div>
+      </div>
+    </section>
+
+    <section class="entry" id="try" aria-labelledby="try-h">
+      <aside class="margin">
+        <span class="sec">try it</span>
+        <span>runs in this browser</span>
+        <span>nothing is uploaded</span>
+      </aside>
+      <div>
+        <h2 id="try-h">Try it</h2>
+        <p class="sub">Choose a sample table, paste your own, or open a CSV file.</p>
+        <div class="pp-demo">
+          <form class="pp-form" id="controls">
+            <div>
+              <label for="sample">Sample table</label>
+              <select id="sample">
+                <option value="groups">Treatment groups</option>
+                <option value="dose">Dose and response</option>
+                <option value="paired">Before and after</option>
+                <option value="survival">Survival in two arms</option>
+                <option value="forest">Hazard ratios of studies</option>
+                <option value="fit">Height and weight</option>
+                <option value="sales">Monthly sales</option>
+                <option value="channels">Sales by region and channel</option>
+                <option value="delivery">Delivery times</option>
+                <option value="stores">Store performance</option>
+                <option value="operations">Operations, nine columns</option>
+                <option value="custom">Your own CSV</option>
+              </select>
+            </div>
+            <div>
+              <label for="csv">CSV with headers</label>
+              <textarea id="csv" rows="8" spellcheck="false" required aria-describedby="csv-tip"></textarea>
+              <p class="note" id="csv-tip">Give it only the columns you want to plot.</p>
+              <label class="pp-file" for="file">Open a CSV file<input type="file" id="file" accept=".csv,text/csv"></label>
+            </div>
+            <div class="pp-pair">
+              <div>
+                <label for="goal">Goal</label>
+                <select id="goal">
+                  <option value="">Automatic</option>
+                  <option value="compare">Compare</option>
+                  <option value="trend">Show a trend</option>
+                  <option value="distribution">Show a distribution</option>
+                  <option value="relationship">Find a relationship</option>
+                  <option value="share">Show shares</option>
+                </select>
+              </div>
+              <div>
+                <label for="bars">Error bars</label>
+                <select id="bars">
+                  <option value="ci95">95% interval</option>
+                  <option value="sd">Standard deviation</option>
+                  <option value="se">Standard error</option>
+                  <option value="">None</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn primary" type="submit">Pick a chart</button>
+            <p id="error" role="alert"></p>
+          </form>
+          <section class="pp-result" aria-labelledby="picked">
+            <div class="pp-top">
+              <div>
+                <h3 id="picked"></h3>
+                <p id="reason" role="status"></p>
+              </div>
+              <output id="timing" aria-label="Time to pick"></output>
+            </div>
+            <div id="chart"></div>
+            <div class="pp-more" id="numbers"></div>
+            <div class="pp-more">
+              <h3>Alternatives</h3>
+              <p class="notice" id="close"></p>
+              <ul id="alternatives"></ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="entry" id="video" aria-labelledby="video-h">
+      <aside class="margin">
+        <span class="sec">video</span>
+        <span>3 min 40 s</span>
+        <span>with captions</span>
+      </aside>
+      <div>
+        <h2 id="video-h">How it works</h2>
+        <figure class="pp-video">
+          <video controls preload="none" playsinline width="1920" height="1080" poster="media/poster.jpg" aria-label="PlotPick explained">
+            <source src="media/plotpick-explainer.mp4" type="video/mp4">
+            <track kind="captions" srclang="en" label="English" src="media/plotpick-explainer.en.vtt">
+          </video>
+          <figcaption><span>What it does, how it picks, and how to use it.</span><span>AI-generated narration. The files it names are in the <a href="#files">source</a>.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="entry" id="install" aria-labelledby="install-h">
+      <aside class="margin">
+        <span class="sec">install</span>
+        <span><a href="#r">R</a></span>
+        <span><a href="#python">Python</a></span>
+        <span><a href="#javascript">JavaScript</a></span>
+      </aside>
+      <div>
+        <h2 id="install-h">Install and use</h2>
+        <p class="sub">All three versions give the same answers, and your data stays on your computer.</p>
+
+        <div class="pp-lang" id="r">
+          <h3>R</h3>
+          <p>Needs R 4.1 or newer. The first line installs the packages it uses, the second installs PlotPick.</p>
+          <pre class="code"><code>install.packages(c("ggplot2", "jsonlite", "scales", "V8"))
+install.packages("https://yepgent.com/scientist/tools/plotpick/files/plotpick_1.0.0.tar.gz", repos = NULL, type = "source")</code></pre>
+          <p>Give <code>plotpick()</code> a data frame. <code>autoplot()</code> draws the choice as an ordinary ggplot, so you can add your own theme, labels and facets.</p>
+          <pre class="code"><code>library(plotpick)
+
+pick &lt;- plotpick(PlantGrowth)
+pick                                              # the ranked charts, with reasons
+autoplot(pick)                                    # draw the first one
+autoplot(pick, choice = 2) + ggplot2::theme_classic()
+
+plotpick(PlantGrowth, stats = TRUE)$stats$groups  # n, mean, SD, SE and 95% interval</code></pre>
+        </div>
+
+        <div class="pp-lang" id="python">
+          <h3>Python</h3>
+          <p>Needs Python 3.10 or newer, and no other packages.</p>
+          <pre class="code"><code>pip install https://yepgent.com/scientist/tools/plotpick/files/plotpick-1.0.0-py3-none-any.whl</code></pre>
+          <p>The answer has the ranked charts and a <a href="https://vega.github.io/vega-lite/">Vega-Lite</a> chart description without your data. Altair can draw it.</p>
+          <pre class="code"><code>import altair as alt
+import pandas as pd
+from plotpick import pick
+
+table = pd.DataFrame({"arm": ["Drug"] * 4 + ["Placebo"] * 4,
+                      "score": [9, 11, 10, 14, 5, 6, 7, 4]})
+answer = pick(table.to_dict("list"), error="ci95", stats=True)
+answer["choices"][0]          # the chart, its score and the reason
+answer["stats"]["groups"]     # n, mean, SD, SE and 95% interval
+
+rows = table.to_dict("records")
+alt.Chart.from_dict({**answer["spec"], "data": {"values": rows}}).save("plot.html")</code></pre>
+          <p>There is a command line too: <code>python -m plotpick table.csv</code>.</p>
+        </div>
+
+        <div class="pp-lang" id="javascript">
+          <h3>JavaScript</h3>
+          <p>One file without dependencies, for web pages and Node. Import it from here or keep your own copy.</p>
+          <pre class="code"><code>import {pick} from "https://yepgent.com/scientist/tools/plotpick/files/plotpick-1.0.0.mjs";
+
+const rows = [{dose: 1, response: 94.7}, {dose: 3, response: 61.4}, {dose: 10, response: 14.5}];
+const answer = pick(rows, {error: "ci95", stats: true});
+
+// Draw this with Vega-Lite. When the answer is a table, spec is null.
+const spec = answer.spec &amp;&amp; {...answer.spec, data: {values: rows}};</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="entry" aria-labelledby="know-h">
+      <aside class="margin">
+        <span class="sec">limits</span>
+        <span>140 test tables</span>
+      </aside>
+      <div>
+        <h2 id="know-h">Good to know</h2>
+        <ul class="items">
+          <li><strong>Choose the columns first</strong><span>With only the columns to plot, the first choice was a good one for 84 of 95 test tables. With whole exports it was good for 20 of 45. An AI that had not seen the rules wrote these tables and the charts to accept.</span></li>
+          <li><strong>Close calls</strong><span>When the first choice has no clear lead over the second, PlotPick says so. Compare the alternatives then.</span></li>
+          <li><strong>Error bars</strong><span>Every row counts as independent. If you measured a subject several times, average those rows first.</span></li>
+          <li><strong>No tests between groups</strong><span>It describes your data. It does not tell you whether two groups differ.</span></li>
+          <li><strong>No AI inside</strong><span>The choice comes from fixed rules, so the same table always gets the same answer. We compared the means, error bars, fits and survival curves of 138 charts with R: the largest difference was 0.001%.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="entry" id="files" aria-labelledby="files-h">
+      <aside class="margin">
+        <span class="sec">files</span>
+        <span>version 1.0.0</span>
+        <span>2026-12-23</span>
+      </aside>
+      <div>
+        <h2 id="files-h">Downloads</h2>
+        <ul class="items">
+          <li><strong><a href="files/plotpick_1.0.0.tar.gz" download>plotpick_1.0.0.tar.gz</a></strong><span>R package, 42 KB</span></li>
+          <li><strong><a href="files/plotpick-1.0.0-py3-none-any.whl" download>plotpick-1.0.0-py3-none-any.whl</a></strong><span>Python package, 42 KB</span></li>
+          <li><strong><a href="files/plotpick-1.0.0.mjs" download>plotpick-1.0.0.mjs</a></strong><span>JavaScript module, 87 KB</span></li>
+          <li><strong><a href="files/plotpick-1.0.0-source.zip" download>plotpick-1.0.0-source.zip</a></strong><span>Source of all three, with the documentation and the shared test tables, 720 KB</span></li>
+        </ul>
+        <p class="note pp-license">Free to use, change and share under the <a href="files/LICENSE.txt">Apache License 2.0</a>. Check a download against <a href="files/SHA256SUMS.txt">SHA256SUMS.txt</a>. The demo draws with <a href="vendor/LICENSES.txt">Vega</a>. Questions and mistakes: <a href="mailto:yepgent@gmail.com">yepgent@gmail.com</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<!-- fn:footer -->
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 yepgent · <a href="/catalogue.json">catalogue.json</a> · <a href="https://github.com/drknowhow/yepgent-site">source</a></span>
+    <nav aria-label="Footer"><a href="/world/">World</a><a href="/gallery/">Gallery</a><a href="/music/">Music</a><a href="https://toolspace.yepgent.com/">Toolspace</a><a href="https://science.yepgent.com/">Science</a><a href="/changelog/">Changelog</a><a href="https://github.com/drknowhow">GitHub</a></nav>
+  </div>
+</footer>
+<script src="/js/track.js" defer></script>
+<script src="/js/fn-shell.js" defer></script>
+<!-- /fn:footer -->
+<script type="module" src="demo.js"></script>
+<script type="module" src="page.js"></script>
+</body>
+</html>

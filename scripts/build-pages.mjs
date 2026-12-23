@@ -334,8 +334,8 @@ function experimentsPage(cat) {
 }
 
 // ── scientist ────────────────────────────────────────────────────────────
-// Each tool in catalogue.json is a built app in scientist/tools/<id>/, put
-// there by ScientistTools' site/publish.mjs together with a build.json
+// Each tool in catalogue.json is a built app or page in scientist/tools/<id>/,
+// put there by site/publish.mjs of the tool's own repo together with a build.json
 // ({ version, commit, built }). A tool without one fails the build.
 export async function toolBuilds(cat) {
   const out = {};
@@ -344,7 +344,7 @@ export async function toolBuilds(cat) {
     try {
       out[t.id] = JSON.parse(await readFile(file, 'utf8'));
     } catch {
-      throw new Error(`catalogue.json tool "${t.id}" has no scientist/tools/${t.id}/build.json. Publish it from ScientistTools (node site/publish.mjs <this checkout>), then run npm run build:pages.`);
+      throw new Error(`catalogue.json tool "${t.id}" has no scientist/tools/${t.id}/build.json. Publish it from its own repo (node site/publish.mjs <this checkout>), then run npm run build:pages.`);
     }
   }
   return out;
@@ -367,7 +367,7 @@ const toolCount = (cat) => { const n = (cat.tools || []).length; return `${n} to
 
 function scientistPage(cat, builds) {
   const first = cat.tools[0];
-  return head({ title: 'Scientist · yepgent', description: 'Small browser tools for lab scientists, made by Yep. Your images stay on your computer, and every number comes with its quality flags.', path: '/scientist/' })
+  return head({ title: 'Scientist · yepgent', description: 'Small tools for lab scientists, made by Yep: size DNA bands on a gel photo, or find the plot that fits your table. Your images and data stay on your computer.', path: '/scientist/' })
     + header('/scientist/') + `
 <main id="main">
   <div class="wrap">
@@ -375,7 +375,7 @@ function scientistPage(cat, builds) {
       ${margin(['§6', 'scientist', 'opened Nov 24, 2026'], 'tools first; experiments, papers and notes to follow')}
       <div>
         <h1 id="h1" class="page-h1">Tools for the <em>bench.</em></h1>
-        <p class="sub">Small web tools for lab scientists. Each one does one job, runs in your browser, and tells you how far to trust each number it gives.</p>
+        <p class="sub">Small web tools for lab scientists. Each one does one job, runs in your browser, and tells you when its answer is doubtful.</p>
         <div class="ctas"><a class="btn primary" href="/scientist/tools/">Browse the tools</a>${first ? `<a class="btn line" href="${esc(first.url)}">Open ${esc(first.name)} <small>${esc(first.stage)}</small></a>` : ''}</div>
       </div>
     </section>
@@ -394,12 +394,12 @@ function scientistPage(cat, builds) {
 function scientistToolsPage(cat, builds) {
   const items = [
     ['Local', 'Analysis runs in your browser. Nothing you open is sent to a server.'],
-    ['Measured', 'Every number a tool reports is measured from your pixels by fixed, tested code. No language model produces a measurement.'],
-    ['Checked', 'Before a tool goes up here it is scored against images whose answers are known, and it has to meet its targets.'],
-    ['Flagged', 'Results carry quality flags. Extrapolated or doubtful values are marked, not hidden.'],
-    ['Reproducible', 'A saved session keeps your settings and edits, so a result can be opened and checked again later.'],
+    ['Measured', 'Every number a tool reports is computed from your image or table by fixed, tested code. No language model produces a number.'],
+    ['Checked', 'Before a tool goes up here it is scored against images or tables whose answers are known.'],
+    ['Flagged', 'Doubtful results are marked, such as a band size outside the ladder or two charts that fit about equally well.'],
+    ['Reproducible', 'The same input and settings give the same result. Gels also saves a session with your settings and edits, so you can check a result again later.'],
   ];
-  return head({ title: 'Tools · Scientist · yepgent', description: 'Browser tools for lab scientists: Gels sizes DNA bands on agarose gel photos. Nothing you open is uploaded, and every number carries its quality flags.', path: '/scientist/tools/' })
+  return head({ title: 'Tools · Scientist · yepgent', description: 'Browser tools for lab scientists: Gels sizes DNA bands on agarose gel photos, and PlotPick finds the plot that fits your table. Nothing you open is uploaded.', path: '/scientist/tools/' })
     + header('/scientist/') + `
 <main id="main">
   <div class="wrap">

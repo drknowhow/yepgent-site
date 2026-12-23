@@ -1,0 +1,75 @@
+/* The PlotPick page. Colors and type come from the tokens in /fieldnotes.css.
+   --muted, --line, --panel and --chart-1 to --chart-5 are read by demo.js.
+   The chart colors were checked for color-blind readers on both backgrounds. */
+.pp {
+  --muted: var(--graphite); --line: var(--rule); --panel: var(--sheet);
+  --chart-1: #0a8a5a; --chart-2: #c2571a; --chart-3: #2f56c9; --chart-4: #a3478f; --chart-5: #8a7413;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pp { --chart-1: #1db981; --chart-2: #e0702a; --chart-3: #7593f5; --chart-4: #c264ae; --chart-5: #b09a2c; }
+}
+:root[data-theme="dark"] .pp { --chart-1: #1db981; --chart-2: #e0702a; --chart-3: #7593f5; --chart-4: #c264ae; --chart-5: #b09a2c; }
+
+.pp section[id], .pp-lang { scroll-margin-top: 72px; }
+
+/* demo */
+.pp-demo { display: grid; grid-template-columns: minmax(250px, 320px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.pp-form, .pp-result { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; min-width: 0; }
+.pp-form { padding: 20px; display: grid; gap: 16px; }
+.pp-form label { display: block; font: 400 .72rem/1.3 var(--mono); color: var(--graphite); margin-bottom: 6px; }
+.pp-form select, .pp-form textarea { width: 100%; font: 400 .95rem/1.4 var(--sans); color: var(--ink); background: var(--paper); border: 1px solid color-mix(in oklab, var(--graphite) 70%, var(--sheet)); border-radius: 6px; padding: 9px 10px; }
+.pp-form textarea { font: 400 .8rem/1.55 var(--mono); min-height: 176px; resize: vertical; }
+.pp-form .note { margin: 6px 0 10px; }
+.pp-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pp-form .pp-file { display: inline-block; position: relative; margin: 0; padding: 9px 12px; border: 1px solid var(--rule); border-radius: 6px; color: var(--ink); cursor: pointer; }
+.pp-form .pp-file:hover { border-color: var(--specimen); }
+.pp-file input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+.pp-file:focus-within { outline: 2px solid var(--pen); outline-offset: 2px; }
+.pp-form button.btn { justify-self: stretch; justify-content: center; }
+.pp-form #error { margin: 0; font-size: .9rem; color: var(--chart-2); }
+.pp-form #error:empty, .pp #numbers:empty { display: none; }
+.pp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 20px 22px 12px; }
+.pp-top h3 { font: 400 1.6rem/1.15 var(--serif); margin: 0; }
+#reason { margin: 6px 0 0; color: var(--graphite); font-size: .94rem; overflow-wrap: anywhere; }
+#timing { font: 400 .74rem/1.2 var(--mono); color: var(--specimen); background: var(--specimen-soft); padding: 6px 8px; border-radius: 4px; white-space: nowrap; }
+#chart { min-height: 340px; margin: 0 22px 16px; overflow-x: auto; }
+#chart .vega-embed { display: block; width: 100%; }
+#chart svg { max-width: none; }
+.pp-more { padding: 16px 22px 18px; border-top: 1px solid var(--rule); }
+.pp-more h3 { font: 500 .95rem/1.3 var(--sans); margin: 0 0 6px; }
+.pp table { border-collapse: collapse; text-align: left; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.pp th { font-weight: 500; }
+.pp th, .pp td { padding: 6px 18px 6px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.pp .scroll { overflow-x: auto; }
+.pp .notice { color: var(--graphite); font-size: .85rem; }
+#close { margin: 0 0 6px; }
+#close:empty { display: none; }
+#alternatives { list-style: none; margin: 0; padding: 0; }
+#alternatives li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; padding: 7px 0; font-size: .9rem; border-bottom: 1px solid var(--rule); }
+#alternatives li:last-child { border-bottom: 0; }
+#alternatives .score { font: 400 .78rem/1.5 var(--mono); color: var(--specimen); }
+
+/* video */
+.pp-video { max-width: 960px; }
+.pp-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0b100e; border: 1px solid var(--rule); border-radius: 4px; }
+.pp figcaption a, .pp-license a, .pp-lang p a { color: var(--specimen); text-underline-offset: 3px; }
+
+/* install */
+.pp-lang { border-top: 2px solid var(--ink); padding: 18px 0 34px; }
+.pp-lang:last-child { padding-bottom: 0; }
+.pp-lang h3 { font: 400 1.6rem/1.15 var(--serif); margin: 0 0 8px; }
+.pp-lang p { margin: 0 0 12px; max-width: 42rem; }
+.pp-lang p code { font: 400 .84em/1.5 var(--mono); background: var(--grid); padding: .1em .35em; border-radius: 3px; }
+.pp-code { position: relative; margin: 0 0 18px; }
+.pp-code pre.code { background: var(--sheet); padding-right: 76px; }
+.pp-code button { position: absolute; top: 8px; right: 8px; font: 500 .72rem/1 var(--mono); color: var(--graphite); background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 8px 10px; cursor: pointer; }
+.pp-code button:hover { color: var(--ink); border-color: var(--graphite); }
+.pp .items li > strong a { color: var(--ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.pp-license { margin: 18px 0 0; }
+
+@media (max-width: 860px) {
+  .pp-demo { grid-template-columns: minmax(0, 1fr); }
+  #chart { margin-inline: 14px; }
+  .pp-top, .pp-more { padding-inline: 14px; }
+  .pp-code pre.code { padding: 46px 14px 14px; }
+}

@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00:03.900 --> 00:00:07.130
+You have a table. Somebody has to decide how to draw it.
+
+00:00:07.320 --> 00:00:09.910
+A line? Bars? A scatter plot?
+
+00:00:10.620 --> 00:00:13.210
+PlotPick makes that call for you, in milliseconds.
+
+00:00:14.170 --> 00:00:17.660
+It is a small plug-in for other software.
+
+00:00:17.870 --> 00:00:22.460
+A table goes in. Out comes the best chart, the runners-up,
+
+00:00:22.950 --> 00:00:25.480
+and a chart description that is ready to draw.
+
+00:00:26.570 --> 00:00:29.980
+It works in three steps. First, it reads the columns:
+
+00:00:30.290 --> 00:00:33.040
+dates, numbers, categories, IDs.
+
+00:00:33.790 --> 00:00:36.340
+Then it lists only the charts that fit them.
+
+00:00:36.750 --> 00:00:39.560
+Then it ranks those charts, and says why.
+
+00:00:39.970 --> 00:00:43.040
+If the top two are close, it tells you it is not sure.
+
+00:00:44.590 --> 00:00:46.380
+Here is what that looks like.
+
+00:00:46.850 --> 00:00:48.300
+Monthly sales become a line.
+
+00:00:49.130 --> 00:00:51.280
+Regions and channels become grouped bars.
+
+00:00:52.090 --> 00:00:53.660
+Delivery times become a histogram.
+
+00:00:54.250 --> 00:00:57.100
+And if you give it a goal, like find a relationship,
+
+00:00:57.330 --> 00:00:58.420
+the ranking follows.
+
+00:00:59.180 --> 00:01:01.590
+It also knows the charts that scientists use.
+
+00:01:01.920 --> 00:01:03.710
+Dot plots that show every value.
+
+00:01:03.860 --> 00:01:06.030
+Before and after, patient by patient.
+
+00:01:06.400 --> 00:01:08.370
+Dose curves. Forest plots.
+
+00:01:08.580 --> 00:01:12.430
+And survival curves, with a mark for everyone who left the study early.
+
+00:01:13.860 --> 00:01:15.490
+The statistics come with it.
+
+00:01:16.100 --> 00:01:19.830
+Means get error bars: a 95% confidence interval,
+
+00:01:19.980 --> 00:01:22.490
+the standard deviation, or the standard error.
+
+00:01:23.200 --> 00:01:27.110
+A scatter plot gets a fitted line, but only when the data support one.
+
+00:01:27.440 --> 00:01:30.070
+And you can ask for the numbers behind the picture.
+
+00:01:30.540 --> 00:01:32.910
+We checked them against R, and they agree.
+
+00:01:34.420 --> 00:01:37.670
+We planned to train a small AI model for the ranking.
+
+00:01:37.720 --> 00:01:41.050
+So we tested the idea first, on 200 tables.
+
+00:01:41.340 --> 00:01:45.290
+On wide tables, the teacher model often disagreed with itself,
+
+00:01:45.420 --> 00:01:49.170
+and a small model gave no useful gain over plain rules.
+
+00:01:49.560 --> 00:01:51.530
+So version 1 ships the rules.
+
+00:01:52.840 --> 00:01:58.030
+That keeps it light. A table with 10,000 rows typically takes under 30 milliseconds.
+
+00:01:58.560 --> 00:02:01.680
+In Python and JavaScript, the picker needs no other packages,
+
+00:02:01.680 --> 00:02:03.650
+and it runs on your own machine.
+
+00:02:04.940 --> 00:02:07.310
+To try it, open the demo page.
+
+00:02:07.540 --> 00:02:10.050
+Choose a sample, or paste your own CSV.
+
+00:02:10.600 --> 00:02:13.790
+Set a goal if you have one, and click Pick chart.
+
+00:02:14.420 --> 00:02:18.910
+You see the chart, the reason, the numbers, and the alternatives.
+
+00:02:19.850 --> 00:02:22.000
+If you work in R, there is a package.
+
+00:02:22.510 --> 00:02:26.240
+Give plotpick() your data frame, and autoplot() draws the answer.
+
+00:02:26.610 --> 00:02:30.800
+It is a normal ggplot, so you can add your own theme and labels.
+
+00:02:32.210 --> 00:02:35.180
+To build it in, use the version that suits you.
+
+00:02:35.590 --> 00:02:39.260
+In a web app, import one JavaScript file and call pick.
+
+00:02:39.650 --> 00:02:43.200
+In Python, install the package and call the same function.
+
+00:02:43.650 --> 00:02:47.300
+For anything else, there is a command line and a small local server.
+
+00:02:49.530 --> 00:02:53.220
+One tip. Pass only the columns the user picked.
+
+00:02:53.710 --> 00:02:56.160
+We tested it on 140 tables.
+
+00:02:56.610 --> 00:03:02.160
+With just the right columns, the first choice was a good one for 84 of 95.
+
+00:03:02.810 --> 00:03:06.100
+With whole exports, for 20 of 45.
+
+00:03:07.000 --> 00:03:10.470
+Claude, Codex and Grok built and checked it together.
+
+00:03:10.880 --> 00:03:16.690
+Python, JavaScript and R give the same answers on 451 shared tables.
+
+00:03:17.100 --> 00:03:18.530
+And the reviews paid off.
+
+00:03:18.780 --> 00:03:21.530
+One found rows that were counted in the statistics,
+
+00:03:21.580 --> 00:03:23.190
+but missing from the chart.
+
+00:03:23.420 --> 00:03:25.470
+That is fixed now, and tested.
+
+00:03:26.600 --> 00:03:31.010
+PlotPick, version 1. Our own code, under the Apache license.
+
+00:03:31.480 --> 00:03:33.020
+Give it a table, and see what it picks.
