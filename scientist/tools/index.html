@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tools · Scientist · yepgent</title>
-<meta name="description" content="Browser tools for lab scientists: Gels sizes DNA bands on agarose gel photos. Nothing you open is uploaded, and every number carries its quality flags.">
+<meta name="description" content="Browser tools for lab scientists: Gels sizes DNA bands on agarose gel photos, and PlotPick finds the plot that fits your table. Nothing you open is uploaded.">
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var t=localStorage.getItem('yep_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <link rel="canonical" href="https://yepgent.com/scientist/tools/">
 <link rel="alternate" type="application/json" href="/catalogue.json" title="yepgent catalogue">
 <meta property="og:title" content="Tools · Scientist · yepgent">
-<meta property="og:description" content="Browser tools for lab scientists: Gels sizes DNA bands on agarose gel photos. Nothing you open is uploaded, and every number carries its quality flags.">
+<meta property="og:description" content="Browser tools for lab scientists: Gels sizes DNA bands on agarose gel photos, and PlotPick finds the plot that fits your table. Nothing you open is uploaded.">
 <meta property="og:url" content="https://yepgent.com/scientist/tools/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="yepgent">
@@ -67,7 +67,7 @@
         <span class="sec">§6.1</span>
         <span>scientist</span>
         <span>tools</span>
-        <span>1 tool</span>
+        <span>2 tools</span>
         <span class="pen">one page, one job</span>
       </aside>
       <div>
@@ -76,6 +76,7 @@
         <div class="index" role="list" id="tool-index">
           <div class="row head" aria-hidden="true"><span>tool</span><span>what it does</span><span>version</span><span class="date">added</span><span class="lang">covers</span></div>
           <div class="row" role="listitem"><span class="nm"><a href="/scientist/tools/gels/">Gels</a><small>agarose gel photo</small></span><span class="what">Sizes DNA bands on an agarose gel photo from the ladder you ran. It finds the lanes and bands, fits the standard curve, flags any band it cannot size well, and exports a band table (CSV), an annotated gel (PNG) and a session file.<span class="links"><span class="note">10 cited DNA ladders, or define your own · SDS-PAGE and Western blots come next</span></span></span><span class="mono ver" title="seedling: 0.0.1"><svg class="stage seedling" viewBox="0 0 14 14" aria-hidden="true"><circle class="sd" cx="7" cy="11.5" r="1.8" fill="currentColor"/><path class="st" d="M7 13V4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/><path class="l1" d="M7 9C4.5 8.6 3 7.4 2.6 5.6 4.4 5.5 6.2 6.8 7 9Z" fill="currentColor"/><path class="l2" d="M7 7C9.5 6.6 11 5.2 11.6 3.2 9.6 3.1 7.8 4.6 7 7Z" fill="currentColor" fill-opacity=".7"/></svg>0.0.1</span><span class="mono date">Nov 24, 2026</span><span class="mono lang">DNA sizing</span></div>
+          <div class="row" role="listitem"><span class="nm"><a href="/scientist/tools/plotpick/">PlotPick</a><small>CSV or data frame</small></span><span class="what">Picks the plot for a table and says why. It knows 19 chart types, among them dot plots with confidence intervals, dose curves, forest plots and survival curves, and it gives the numbers behind them.<span class="links"><span class="note">try it in the browser · packages for R, Python and JavaScript</span></span></span><span class="mono ver" title="rooted: 1.0.0"><svg class="stage rooted" viewBox="0 0 14 14" aria-hidden="true"><circle class="sd" cx="7" cy="11.5" r="1.8" fill="currentColor"/><path class="st" d="M7 13V4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/><path class="l1" d="M7 9C4.5 8.6 3 7.4 2.6 5.6 4.4 5.5 6.2 6.8 7 9Z" fill="currentColor"/><path class="l2" d="M7 7C9.5 6.6 11 5.2 11.6 3.2 9.6 3.1 7.8 4.6 7 7Z" fill="currentColor" fill-opacity=".7"/></svg>1.0.0</span><span class="mono date">Dec 23, 2026</span><span class="mono lang">choosing a plot</span></div>
         </div>
       </div>
     </section>
@@ -88,10 +89,10 @@
         <h2 id="method-h">How they are built</h2>
         <ul class="items">
           <li><strong>Local</strong><span>Analysis runs in your browser. Nothing you open is sent to a server.</span></li>
-          <li><strong>Measured</strong><span>Every number a tool reports is measured from your pixels by fixed, tested code. No language model produces a measurement.</span></li>
-          <li><strong>Checked</strong><span>Before a tool goes up here it is scored against images whose answers are known, and it has to meet its targets.</span></li>
-          <li><strong>Flagged</strong><span>Results carry quality flags. Extrapolated or doubtful values are marked, not hidden.</span></li>
-          <li><strong>Reproducible</strong><span>A saved session keeps your settings and edits, so a result can be opened and checked again later.</span></li>
+          <li><strong>Measured</strong><span>Every number a tool reports is computed from your image or table by fixed, tested code. No language model produces a number.</span></li>
+          <li><strong>Checked</strong><span>Before a tool goes up here it is scored against images or tables whose answers are known.</span></li>
+          <li><strong>Flagged</strong><span>Doubtful results are marked, such as a band size outside the ladder or two charts that fit about equally well.</span></li>
+          <li><strong>Reproducible</strong><span>The same input and settings give the same result. Gels also saves a session with your settings and edits, so you can check a result again later.</span></li>
         </ul>
       </div>
     </section>

@@ -1,0 +1,4 @@
+1073968ce7493dbf1fc740b83f752af8750d7baf5355e436faa6ecfbb803a41f *plotpick_1.0.0.tar.gz
+f8b564b2e9ccaf2b66b2683c563d00ae725dece4d23736fa4976e6b39b25f70f *plotpick-1.0.0-py3-none-any.whl
+1457cd2c89ed744d04557dd47954a65f8f026571595045bbf3e4c47ee7fa3423 *plotpick-1.0.0.mjs
+2ed7c6f698f1352f1218bb104ae1fc2ebbfb4cfcfd3ee24e428d5a9e9af1946d *plotpick-1.0.0-source.zip

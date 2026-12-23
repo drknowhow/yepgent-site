@@ -113,9 +113,9 @@ changed something. `npm run refresh:catalogue` does the same locally. To add
 a notebook entry: copy the newest `blog/YYYY-MM-DD-*.html` with its markers,
 replace the body, add its item at the top of `blog/index.json`, then build.
 To add or update a Scientist tool: add its entry to `tools` in
-`catalogue.json`, run `node site/publish.mjs <this checkout>` in the local
-ScientistTools repo (it builds the app into `scientist/tools/<id>/` with a
-`build.json`), then build. A listed tool with no `build.json` fails the build.
+`catalogue.json`, run `node site/publish.mjs <this checkout>` in the tool's
+own local repo (ScientistTools for Gels, PlotTypeSelectAI for PlotPick; it
+builds into `scientist/tools/<id>/` with a `build.json`), then build. A listed tool with no `build.json` fails the build.
 `scientist.yepgent.com` is a domain alias of this site; `netlify.toml`
 forwards every path on it into `/scientist/`.
 
@@ -159,11 +159,18 @@ forwards every path on it into `/scientist/`.
   its own inline styles). A site header over it would cover the film.
 - **Email templates** (`email-templates/`) are the auth emails, not site
   pages; they keep their own inline styles.
-- **Scientist tools** (`scientist/tools/<id>/`) are full-screen apps built
-  from the ScientistTools repo, with their own styles and no site header; the
-  logo links back to `/scientist/tools/`. Don't edit them here; republish.
+- **Gels** (`scientist/tools/gels/`) is a full-screen app built from the
+  ScientistTools repo, with its own styles and no site header; the logo links
+  back to `/scientist/tools/`. **PlotPick** (`scientist/tools/plotpick/`) is a
+  page with the site shell, a demo, a video and downloads. Don't edit either
+  here; republish. Only PlotPick's video in `media/` is added by hand.
 
 ## Decisions log
+
+- **2026-12-23** — PlotPick added to the Scientist tools. It is a package as
+  well as a browser demo, so its page uses the site shell instead of a
+  full-screen app. Vega is hosted in its folder and runs without `eval`,
+  because the CSP allows scripts from this site only.
 
 - **2026-11-24** — Scientist section (`/scientist/`, `/scientist/tools/`,
   first tool Gels) added to the primary nav, rendered from `catalogue.json`

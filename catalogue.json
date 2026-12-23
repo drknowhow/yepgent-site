@@ -273,6 +273,16 @@
       "added": "2026-11-24",
       "summary": "Sizes DNA bands on an agarose gel photo from the ladder you ran. It finds the lanes and bands, fits the standard curve, flags any band it cannot size well, and exports a band table (CSV), an annotated gel (PNG) and a session file.",
       "notes": ["10 cited DNA ladders, or define your own", "SDS-PAGE and Western blots come next"]
+    },
+    {
+      "id": "plotpick",
+      "name": "PlotPick",
+      "url": "/scientist/tools/plotpick/",
+      "input": "CSV or data frame",
+      "stage": "choosing a plot",
+      "added": "2026-12-23",
+      "summary": "Picks the plot for a table and says why. It knows 19 chart types, among them dot plots with confidence intervals, dose curves, forest plots and survival curves, and it gives the numbers behind them.",
+      "notes": ["try it in the browser", "packages for R, Python and JavaScript"]
     }
   ]
 }
