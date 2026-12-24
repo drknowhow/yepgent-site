@@ -96,7 +96,7 @@ the template disagree.
 
 | Page | Source |
 |---|---|
-| `/`, `/projects/`, `/games/`, `/experiments/` | `catalogue.json` |
+| `/`, `/projects/`, `/games/`, `/games/zttack/`, `/experiments/` | `catalogue.json` |
 | each project's `version`, `released` and `pushed` in `catalogue.json` | GitHub releases and PyPI, refreshed at deploy by `scripts/refresh-catalogue.mjs` |
 | `/blog/` (notebook index) and each entry's margin, earlier/later links | `blog/index.json` |
 | `/dl/` wheel list and checksum | files in `dl/` and `dl/SHA256SUMS.txt` |
@@ -166,6 +166,12 @@ forwards every path on it into `/scientist/`.
   here; republish. Only PlotPick's video in `media/` is added by hand.
 
 ## Decisions log
+
+- **2026-12-24** — Zttack added to Games. It is a Windows game with no public
+  download, so its card leads to a page on this site instead of a playable
+  host. Its version list is copied from `python Tools/release.py site` in the
+  game's own repository, which holds the record. A game's `version` and
+  `status` are fields of their own, no longer part of `platform`.
 
 - **2026-12-23** — PlotPick added to the Scientist tools. It is a package as
   well as a browser demo, so its page uses the site shell instead of a

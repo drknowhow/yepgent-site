@@ -1,9 +1,19 @@
 {
   "schema": "yepgent-changelog/1",
   "url": "https://yepgent.com/changelog.json",
-  "generated_at": "2026-06-03T18:30:00Z",
-  "current_version": "0.18",
+  "generated_at": "2026-12-24T10:45:00Z",
+  "current_version": "0.19",
   "versions": [
+    {
+      "version": "0.19",
+      "date": "2026-12-24",
+      "label": "Zttack joins the games, with a version history",
+      "changes": [
+        "New /games/zttack/ page: a one-minute teaser, how a match goes, the four robots and every numbered build",
+        "Games in catalogue.json can carry version, released, status, releases and next. The game captions show the version and status",
+        "The home and games pages now say that three games run in the browser and that Zttack is a Windows game in development"
+      ]
+    },
     {
       "version": "0.18",
       "date": "2026-06-03",

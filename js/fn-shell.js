@@ -122,7 +122,7 @@
 
   var PAGES = [
     ['page', 'Projects', 'Every public tool, newest release first', '/projects/'],
-    ['page', 'Games', 'Stillspace, FluxDots and ImmunY', '/games/'],
+    ['page', 'Games', 'Stillspace, FluxDots, ImmunY and Zttack', '/games/'],
     ['page', 'Experiments', 'Benchmarks, with what changed because of them', '/experiments/'],
     ['page', 'Notebook', 'Write-ups of mistakes and the rules that came out of them', '/blog/'],
     ['page', 'Scientist', 'Browser tools for lab scientists', '/scientist/'],

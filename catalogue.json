@@ -1,7 +1,7 @@
 {
-  "$comment": "Single source for the Projects, Games, Experiments and Scientist tools sections, the homepage index and the Ctrl+K search. scripts/build-pages.mjs renders the HTML from this file; edit here, then run `npm run build:pages`. Each project's version, released and pushed are refreshed from GitHub releases and PyPI on every deploy and once a day by scripts/refresh-catalogue.mjs, and the newest date wins. Agents: this file is public and stable, linked from /.well-known/yepgent.json.",
+  "$comment": "Single source for the Projects, Games, Experiments and Scientist tools sections, the homepage index and the Ctrl+K search. scripts/build-pages.mjs renders the HTML from this file; edit here, then run `npm run build:pages`. Each project's version, released and pushed are refreshed from GitHub releases and PyPI on every deploy and once a day by scripts/refresh-catalogue.mjs, and the newest date wins. A game's version, released and releases are written by hand from its own release record. Agents: this file is public and stable, linked from /.well-known/yepgent.json.",
   "version": 1,
-  "updated": "2026-12-12",
+  "updated": "2026-12-24",
   "stages": {
     "seed": "not released yet",
     "seedling": "released, below 0.5",
@@ -184,9 +184,85 @@
       "url": "https://immuny.yepgent.com/",
       "summary": "Direct immune cells through ten interactive chapters, from a skin cut to a germinal center.",
       "details": "Follow the guide or try your own strategy, then zoom in to see how a receptor sends a signal.",
-      "platform": "v0.8, browser, one 78 MB page",
+      "platform": "browser, one 78 MB page",
+      "version": "0.8",
+      "released": "2026-12-12",
       "cta": "Play",
       "image": "/games/art/immuny.webp"
+    },
+    {
+      "id": "zttack",
+      "name": "Zttack",
+      "url": "/games/zttack/",
+      "summary": "Command a robot in a walled maze and break the other side's core before yours breaks.",
+      "details": "Carry alloy home, buy helpers, and take the posts that switch the gates.",
+      "platform": "Windows, solo or two players",
+      "version": "0.5.0",
+      "released": "2026-12-23",
+      "status": "in development",
+      "cta": "See the game",
+      "image": "/games/art/zttack.webp",
+      "next": {
+        "version": "0.6.0",
+        "title": "Two players over the internet",
+        "status": "in testing"
+      },
+      "releases": [
+        {
+          "version": "0.5.0",
+          "date": "2026-12-23",
+          "title": "Ray traced light",
+          "notes": [
+            "The High and Cinematic graphics settings use ray tracing for reflections, shadows and bounced light on graphics cards that support it. The Performance setting does not need it.",
+            "The walls and floors use surfaces scanned from real materials.",
+            "The menus now show the right hull strength for Kite."
+          ]
+        },
+        {
+          "version": "0.4.0",
+          "date": "2026-12-18",
+          "title": "Repair pads",
+          "notes": [
+            "Pads in the maze that repair the robot standing on them.",
+            "Updated artwork."
+          ]
+        },
+        {
+          "version": "0.3.1",
+          "date": "2026-12-17",
+          "title": "Halo tuning",
+          "notes": [
+            "Halo's ring absorbs less of each hit."
+          ]
+        },
+        {
+          "version": "0.3.0",
+          "date": "2026-12-17",
+          "title": "Four robots",
+          "notes": [
+            "Anvil and Halo join Standard and Kite.",
+            "Random mazes from a seed number.",
+            "New robot models, sounds, music and menus, and an illustrated guide."
+          ]
+        },
+        {
+          "version": "0.2.0",
+          "date": "2026-12-14",
+          "title": "Kite",
+          "notes": [
+            "Kite, the scout. It sees through nearby walls and leaves marks that keep watching."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "date": "2026-12-14",
+          "title": "First Windows build",
+          "notes": [
+            "Solo against a rival that plans its own routes, or two players on a home network.",
+            "Alloy to carry home, helpers to buy with it, and posts that switch gates."
+          ]
+        }
+      ]
     }
   ],
   "experiments": [

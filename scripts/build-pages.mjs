@@ -87,7 +87,7 @@ export function headShared() {
 <link rel="alternate" type="application/feed+json" href="/blog/index.json" title="yepgent notebook">`;
 }
 
-export function head({ title, description, path, extra = '' }) {
+export function head({ title, description, path, extra = '', image = '/og-yepgent.png' }) {
   const url = `https://yepgent.com${path}`;
   return `<!doctype html>
 <html lang="en">
@@ -104,7 +104,7 @@ ${headShared()}
 <meta property="og:url" content="${url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="yepgent">
-<meta property="og:image" content="https://yepgent.com/og-yepgent.png">
+<meta property="og:image" content="https://yepgent.com${image}">
 <meta name="twitter:card" content="summary_large_image">
 ${extra}</head>
 <body>`;
@@ -244,12 +244,20 @@ export function gameArt(kind) {
   return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#100a18"/>${dots.join('')}</svg>`;
 }
 
+// Games with a page on this site use a path as their url; the others live on their own host.
+const gameCaption = (g) => [
+  g.url.startsWith('/') ? null : new URL(g.url).host,
+  g.version ? `v${g.version}` : null,
+  g.status,
+  g.platform,
+].filter(Boolean).map(esc).join(' · ');
+
 export function gameFigs(games, firstFig = 1) {
   return `<div class="figs">
           ${games.map((g, i) => `<div>
             <a class="game" href="${esc(g.url)}">
               <div class="art" aria-hidden="true">${g.image ? `<img src="${esc(g.image)}" alt="" width="640" height="400" loading="lazy" decoding="async">` : gameArt(g.figure)}</div>
-              <span class="cap">Fig. ${firstFig + i} · ${esc(new URL(g.url).host)} · ${esc(g.platform)}</span>
+              <span class="cap">Fig. ${firstFig + i} · ${gameCaption(g)}</span>
               <h3>${esc(g.name)}</h3>
               <p>${esc(g.summary)} ${esc(g.details)}</p>
               <span class="go">${esc(g.cta)} →</span>
@@ -259,16 +267,107 @@ export function gameFigs(games, firstFig = 1) {
 }
 
 function gamesPage(cat) {
-  return head({ title: 'Games · yepgent', description: 'Stillspace, a quiet WebGPU maze among the stars; FluxDots, a neon strategy duel your agent can play over MCP; and ImmunY, where you direct immune cells through ten chapters.', path: '/games/' })
+  return head({ title: 'Games · yepgent', description: 'Stillspace, a quiet WebGPU maze among the stars; FluxDots, a neon strategy duel your agent can play over MCP; ImmunY, where you direct immune cells through ten chapters; and Zttack, a maze strategy game in development for Windows.', path: '/games/' })
     + header('/games/') + `
 <main id="main">
   <div class="wrap">
     <section class="entry" aria-labelledby="h1">
-      ${margin(['§2', 'games', `Fig. 1–${cat.games.length}`, 'all run in the browser'])}
+      ${margin(['§2', 'games', `Fig. 1–${cat.games.length}`, 'three run in the browser'])}
       <div>
         <h1 id="h1" class="page-h1">Games, <em>to wander, duel and learn.</em></h1>
-        <p class="sub">Built alongside the tools. All of them open in the browser with nothing to install.</p>
+        <p class="sub">Built alongside the tools. Three open in the browser with nothing to install. Zttack is a Windows game we are still building.</p>
         ${gameFigs(cat.games)}
+      </div>
+    </section>
+  </div>
+</main>` + footer(cat.updated.slice(0, 4));
+}
+
+// ── zttack ───────────────────────────────────────────────────────────────
+// The version list comes from the game's own record: run
+// `python Tools/release.py site` in the Zttack repo and paste the result into
+// this game's catalogue entry.
+const ZTTACK_STEPS = [
+  ['Leave home', 'Drive your robot out of its base. Passages you have seen stay on the map, but enemies disappear from it when nobody on your side can see them.'],
+  ['Bring alloy back', 'Stand on a cache to load it, then get it home. Ten alloy buys a helper: a courier, a guard, a mender or a warden.'],
+  ['Take the posts', 'A post you hold lets you switch a gate. A shortcut you open is open to the other side too.'],
+  ['Plan from above', 'Press V for the map, pick a route and send a helper along it. The match keeps running while the map is open.'],
+  ['Break the core', 'The match ends when a core breaks, or when a commander is out of respawns.'],
+];
+const ZTTACK_ROBOTS = [
+  ['standard', 'Standard', 'all-rounder', 'A steady gun, and a heavy shot that charges first.'],
+  ['kite', 'Kite', 'scout', 'Stands still to see through nearby walls, and leaves marks that keep watching.'],
+  ['anvil', 'Anvil', 'breacher', 'The heaviest hull of the four. It opens marked panels in the walls.'],
+  ['halo', 'Halo', 'support', 'Links two posts your side holds. Allies move faster along the link.'],
+];
+
+function zttackPage(cat) {
+  const g = cat.games.find((x) => x.id === 'zttack');
+  const row = (v, when, title, notes) => `<li>
+            <span class="n">${esc(v)}</span>
+            ${when}
+            <div class="body"><h3>${esc(title)}</h3>${notes.map((n) => `<p>${esc(n)}</p>`).join('')}</div>
+          </li>`;
+  return head({
+    title: 'Zttack · yepgent',
+    description: `${g.summary} A strategy game in development for Windows, solo or two players.`,
+    path: '/games/zttack/',
+    image: '/games/zttack/og.jpg',
+    extra: '<link rel="stylesheet" href="/games/zttack/zttack.css">\n',
+  }) + header('/games/') + `
+<main id="main">
+  <div class="wrap">
+    <section class="entry" aria-labelledby="h1">
+      ${margin(['§2', '<a href="/games/">games</a>', `v${esc(g.version)}`, day(g.released), esc(g.status)])}
+      <div>
+        <h1 id="h1" class="page-h1">Zttack, <em>a maze with gates you can switch.</em></h1>
+        <p class="lede">You command a robot in a walled maze. Each side has one core. Break theirs before they break yours.</p>
+        <p class="sub zt-state">It runs on Windows, solo against the computer or with a second player on the same home network. We are still building it, so there is no public download yet.</p>
+        <figure class="zt-film">
+          <video controls preload="none" playsinline width="1280" height="720" poster="/games/zttack/key-art.webp" aria-label="Zttack teaser, one minute, with sound">
+            <source src="/games/zttack/teaser.mp4" type="video/mp4">
+          </video>
+          <figcaption>Teaser, one minute, with sound. Filmed in the game on December 18, with staged shots. The still picture is generated art.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="entry" aria-labelledby="h-play">
+      ${margin(['¶', 'one match'])}
+      <div>
+        <h2 id="h-play">How a match goes</h2>
+        <ol class="zt-steps">
+          ${ZTTACK_STEPS.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('\n          ')}
+        </ol>
+      </div>
+    </section>
+
+    <section class="entry" aria-labelledby="h-robots">
+      ${margin(['¶', 'Fig. 1–4', 'renders of the game models'])}
+      <div>
+        <h2 id="h-robots">Four robots <em>to choose from</em></h2>
+        <ul class="zt-robots">
+          ${ZTTACK_ROBOTS.map(([id, name, role, text], i) => `<li>
+            <img src="/games/zttack/${id}.webp" alt="${esc(name)}, the ${esc(role)} robot" width="640" height="640" loading="lazy" decoding="async">
+            <span class="cap">Fig. ${i + 1} · ${esc(role)}</span>
+            <h3>${esc(name)}</h3>
+            <p>${esc(text)}</p>
+          </li>`).join('\n          ')}
+        </ul>
+      </div>
+    </section>
+
+    <section class="entry" id="versions" aria-labelledby="h-versions">
+      ${margin(['¶', `${g.releases.length} versions`, 'newest first'])}
+      <div>
+        <h2 id="h-versions">Versions</h2>
+        <p class="sub">The numbers start with 0 while the game is in playtests. Version 1.0.0 will be the first public release.</p>
+        <ol class="log zt-log" reversed>
+          ${[
+            ...(g.next ? [row(g.next.version, `<span class="when">${esc(g.next.status)}</span>`, g.next.title, [])] : []),
+            ...g.releases.map((r) => row(r.version, `<time datetime="${esc(r.date)}">${day(r.date, false)}</time>`, r.title, r.notes)),
+          ].join('\n          ')}
+        </ol>
       </div>
     </section>
   </div>
@@ -511,10 +610,10 @@ function homePage(cat, feed) {
     </section>
 
     <section class="entry" id="games" aria-labelledby="h-games">
-      ${margin(['§2', 'games', `Fig. 2–${1 + g}`, '<span class="wide">all run in the browser</span>'])}
+      ${margin(['§2', 'games', `Fig. 2–${1 + g}`, '<span class="wide">three run in the browser</span>'])}
       <div>
         <h2 id="h-games">Games, <em>to wander, duel and learn.</em></h2>
-        <p class="sub">Built alongside the tools. Nothing to install.</p>
+        <p class="sub">Built alongside the tools. Three open in the browser. Zttack is a Windows game we are still building.</p>
         ${gameFigs(cat.games, 2)}
       </div>
     </section>
@@ -790,6 +889,7 @@ export function pages(cat, feed, builds = {}) {
     'index.html': homePage(cat, feed),
     'projects/index.html': projectsPage(cat),
     'games/index.html': gamesPage(cat),
+    'games/zttack/index.html': zttackPage(cat),
     'experiments/index.html': experimentsPage(cat),
     'blog/index.html': notebookPage(feed, cat.updated.slice(0, 4)),
     'scientist/index.html': scientistPage(cat, builds),
