@@ -1,0 +1,31 @@
+/* /games/zttack/ only. Tokens come from fieldnotes.css. */
+.zt-state { margin: 14px 0 32px; }
+.zt-film { margin: 0; }
+.zt-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #02060e; border: 1px solid var(--rule); border-radius: 6px; }
+.zt-film figcaption { font: 400 .76rem/1.5 var(--mono); color: var(--graphite); margin-top: 10px; }
+
+.zt-steps { list-style: none; counter-reset: step; margin: 28px 0 0; padding: 0; border-top: 2px solid var(--ink); max-width: 52rem; }
+.zt-steps li { counter-increment: step; display: grid; grid-template-columns: 40px minmax(0, 13rem) minmax(0, 1fr); gap: 4px 20px; padding: 18px 4px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.zt-steps li::before { content: counter(step); font: 500 .8rem/1 var(--mono); color: var(--specimen); }
+.zt-steps h3 { font: 400 1.4rem/1.2 var(--serif); margin: 0; }
+.zt-steps p { margin: 0; text-wrap: pretty; }
+
+.zt-robots { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px; }
+.zt-robots li { min-width: 0; display: grid; gap: 10px; align-content: start; }
+.zt-robots img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 4px; }
+.zt-robots .cap { font: 400 .76rem/1.4 var(--mono); color: var(--graphite); }
+.zt-robots h3 { font: 400 1.6rem/1 var(--serif); margin: 0; }
+.zt-robots p { margin: 0; color: color-mix(in oklab, var(--ink) 78%, transparent); text-wrap: pretty; }
+
+.zt-log { max-width: 52rem; }
+.zt-log li { display: grid; grid-template-columns: 70px 90px minmax(0, 1fr); gap: 4px 20px; padding: 18px 4px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.zt-log li > * { min-width: 0; }
+.zt-log .when { font: 400 .8rem/1.2 var(--mono); color: var(--pen); }
+
+@media (max-width: 900px) { .zt-robots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .zt-steps li { grid-template-columns: 28px minmax(0, 1fr); }
+  .zt-steps p { grid-column: 2; }
+  .zt-log li { grid-template-columns: 56px minmax(0, 1fr); }
+  .zt-log .body { grid-column: 1 / -1; }
+}
