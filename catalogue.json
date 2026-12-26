@@ -1,7 +1,7 @@
 {
   "$comment": "Single source for the Projects, Games, Experiments and Scientist tools sections, the homepage index and the Ctrl+K search. scripts/build-pages.mjs renders the HTML from this file; edit here, then run `npm run build:pages`. Each project's version, released and pushed are refreshed from GitHub releases and PyPI on every deploy and once a day by scripts/refresh-catalogue.mjs, and the newest date wins. A game's version, released and releases are written by hand from its own release record. Agents: this file is public and stable, linked from /.well-known/yepgent.json.",
   "version": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "stages": {
     "seed": "not released yet",
     "seedling": "released, below 0.5",
@@ -147,13 +147,14 @@
       "id": "overshoulder",
       "name": "Overshoulder",
       "repo": "drknowhow/overshoulder",
-      "summary": "An MCP server that lets agents see, operate and record Windows apps while your desk stays yours.",
-      "site": null,
+      "summary": "Up to four AI agents work in your Windows apps, each in its own window, while you keep your mouse and keyboard.",
+      "site": "https://overshoulder.yepgent.com/",
       "language": "Python",
       "tags": ["windows", "mcp"],
-      "version": null,
-      "released": null,
-      "pushed": "2026-10-25"
+      "version": "0.2.0",
+      "released": "2026-12-25",
+      "pushed": "2026-12-25",
+      "install": "pip install overshoulder"
     }
   ],
   "games": [
