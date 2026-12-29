@@ -173,6 +173,9 @@ forwards every path on it into `/scientist/`.
   Agent permissions live in the account's `preferences.encoreAgents`, which
   the Encore host reads through `/api/me`. The host keeps a copy of
   `games/encore/permissions.js`, so change both.
+  `/api/me` puts a new `_version` in `preferences` on every save and refuses a
+  save of `encoreAgents` based on an older one (409), so a late save cannot
+  bring back a revoked grant.
 
 - **2026-12-24** — Zttack added to Games. It is a Windows game with no public
   download, so its card leads to a page on this site instead of a playable
