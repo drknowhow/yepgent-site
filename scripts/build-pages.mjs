@@ -283,7 +283,7 @@ function encorePage(cat) {
         <section id="account-required">
           <img src="${esc(g.image)}" alt="Karaoke at sunset">
           <div><h2>Join with Yepgent</h2>
-          <p>Hosts and singers need a Yepgent account, including for public events. A private event also requires an invitation.</p>
+          <p>Hosts and singers need a Yepgent account, including for public events. A private event also requires an invitation. The game runs on the host’s own computer and has no public download yet.</p>
           <a href="/dashboard/">Sign in or create an account →</a></div>
         </section>
         <div class="night" hidden>
@@ -321,7 +321,7 @@ function encorePage(cat) {
               </div>
             </div>
             <h3>Taking the stage</h3>
-            <p>You need an Encore host to run the game. On that screen choose <b>Start event → Import a Yepgent or agent plan</b> and select your file. Review the details, start the event and share guest links.</p>
+            <p>You need an Encore host to run the game. The host runs on the organizer’s own computer and has no public download yet. On its stage screen choose <b>Start event → Import a Yepgent or agent plan</b> and select your file. Review the details, start the event and share guest links.</p>
             <p>The form stays in this browser. The downloaded file includes your guest names. Saving it does not publish the event or send invitations.</p>
             <p>Already invited? Use the link your host sent you to add songs or join the room.</p>
           </div>

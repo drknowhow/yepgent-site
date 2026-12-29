@@ -190,6 +190,12 @@ function wireAuthForms(sb) {
   });
 }
 
+// Preferences are free-form, so an odd value must not break the dashboard.
+function encoreGrants(account) {
+  const grants = account.preferences?.encoreAgents;
+  return Array.isArray(grants) ? grants : [];
+}
+
 async function loadDashboard(sb, session) {
   setStatus('Loading…', 'pending');
 
@@ -226,14 +232,14 @@ async function loadDashboard(sb, session) {
 
   // Load the current account again before editing its permissions. Never
   // use a previous user's snapshot after a sign-out or account switch.
-  grantList(document.getElementById('encoreGrantList'), account.preferences?.encoreAgents || [], async action => {
+  grantList(document.getElementById('encoreGrantList'), encoreGrants(account), async action => {
     const { data: { session: current } } = await sb.auth.getSession();
     if (!current || current.user.id !== account.user_id) throw Error('Account changed');
     const latest = await fetch('/api/me', { headers: authH(current) });
     if (!latest.ok) throw Error('Account unavailable');
     const { account: fresh } = await latest.json();
     const preferences = fresh.preferences || {};
-    const grants = preferences.encoreAgents || [];
+    const grants = encoreGrants(fresh);
     if (!grants.some(g => g.id === action.id && g.until > Date.now())) throw Error('Grant expired');
     const encoreAgents = action.revoke ? grants.filter(g => g.id !== action.id) :
       grants.map(g => g.id === action.id ? { ...g, scopes: action.scopes } : g);
