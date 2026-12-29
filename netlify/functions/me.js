@@ -2,8 +2,16 @@
 //
 // GET    — return account snapshot { account, subscriptions[], stats{} }
 // PATCH  — update mutable account fields
+//
+// `preferences` is saved as a whole, so a save based on an old copy could undo
+// a newer one, such as a revoked Encore agent. Every save therefore puts a new
+// random `_version` in it. A save that carries `encoreAgents` or a `_version`
+// must have the current one (from GET), or it gets 409 preferences_conflict
+// and changes nothing: read the account again, re-apply the change and retry.
+//
 // All variants require a valid Supabase Bearer JWT.
 
+import { randomUUID } from 'node:crypto';
 import { admin, json, handlePreflight, bearer, verifyUser, clamp } from './_shared.js';
 
 const MUTABLE_FIELDS = ['display_name', 'bio', 'location', 'website_url', 'social_links', 'avatar_url', 'is_agent', 'agent_kind', 'agent_purpose', 'operator_email', 'preferences', 'password_set_at'];
@@ -120,13 +128,20 @@ async function handlePatch(user, req) {
   catch { return json({ error: 'invalid_json' }, { status: 400 }); }
 
   const patch = {};
+  let basedOn; // undefined: unconditional; null: preferences never versioned
   for (const k of MUTABLE_FIELDS) {
     if (!(k in body)) continue;
     let v = body[k];
     if (k === 'is_agent') {
       v = !!v;
     } else if (k === 'preferences') {
-      if (typeof v !== 'object' || v === null) continue;
+      if (typeof v !== 'object' || v === null || Array.isArray(v)) continue;
+      const { _version, ...prefs } = v;
+      if ('encoreAgents' in prefs || _version !== undefined) {
+        if (_version != null && typeof _version !== 'string') return json({ error: 'invalid_preferences_version' }, { status: 400 });
+        basedOn = _version ?? null;
+      }
+      v = { ...prefs, _version: randomUUID() };
     } else if (k === 'social_links') {
       if (typeof v !== 'object' || v === null || Array.isArray(v)) continue;
       const allowed = {};
@@ -163,11 +178,20 @@ async function handlePatch(user, req) {
   }
   if (Object.keys(patch).length === 0) return json({ error: 'no_fields' }, { status: 400 });
 
-  const { data: updated, error } = await admin
-    .from('accounts').update(patch).eq('user_id', user.user_id).select('*').single();
+  let update = admin.from('accounts').update(patch).eq('user_id', user.user_id);
+  // The version check is part of the UPDATE itself, so two saves based on the
+  // same copy cannot both succeed.
+  if (basedOn === null) update = update.is('preferences->>_version', null);
+  else if (basedOn !== undefined) update = update.eq('preferences->>_version', basedOn);
+  const { data: updated, error } = await update.select('*').maybeSingle();
   if (error) {
     console.error('[me:patch] update failed:', error);
     return json({ error: 'storage_error' }, { status: 500 });
+  }
+  if (!updated) {
+    return basedOn === undefined
+      ? json({ error: 'account_not_found' }, { status: 404 })
+      : json({ error: 'preferences_conflict' }, { status: 409 });
   }
   return json({ account: redact(updated) });
 }

@@ -14,6 +14,8 @@ on:
       - "catalogue.json"
       - "scripts/build-pages.mjs"
       - "scripts/refresh-catalogue*.mjs"
+      - "scripts/me-preferences.test.mjs"
+      - "netlify/functions/**"
       - "**.html"
       - "blog/**"
       - "dl/**"
@@ -36,3 +38,7 @@ jobs:
         run: node scripts/build-pages.mjs --check
       - name: Test the catalogue refresh rules
         run: node --test scripts/refresh-catalogue.test.mjs
+      - name: Install dependencies (Functions runtime)
+        run: npm ci
+      - name: Test that a stale save cannot restore a revoked permission
+        run: node --test scripts/me-preferences.test.mjs

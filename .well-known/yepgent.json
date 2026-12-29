@@ -83,7 +83,8 @@
       "auth": "required",
       "responses": {
         "GET 200": {"account": "Account", "subscriptions": "Subscription[]", "api_keys": "ApiKey[]"},
-        "PATCH 200": {"account": "Account"}
+        "PATCH 200": {"account": "Account"},
+        "PATCH 409": {"error": "preferences_conflict"}
       }
     }
   },
@@ -99,7 +100,7 @@
         "agent_purpose": "string | null",
         "operator_email": "string | null",
         "signup_source": "string",
-        "preferences": "object",
+        "preferences": "object; saved as a whole. Send back the _version you read when you change encoreAgents, and on 409 read again and retry",
         "created_at": "iso8601",
         "updated_at": "iso8601"
       }
