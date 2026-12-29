@@ -72,14 +72,6 @@
     Content-Type = "application/json; charset=utf-8"
     Access-Control-Allow-Origin = "*"
 
-# The Encore event plan schema, for agents that draft a karaoke night.
-[[headers]]
-  for = "/games/encore/plan.schema.json"
-  [headers.values]
-    Cache-Control = "public, max-age=300, must-revalidate"
-    Content-Type = "application/json; charset=utf-8"
-    Access-Control-Allow-Origin = "*"
-
 [[headers]]
   for = "/js/*"
   [headers.values]
@@ -225,6 +217,12 @@
 # Legacy changelog URL → canonical /changelog/
 # /changelog.html was the v0.4 changelog page. Replaced by /changelog/
 # in PR #20 (v0.5 bump). Redirect preserves any external bookmarks.
+# The Encore event plan schema moved to Encore's own site.
+[[redirects]]
+  from = "/games/encore/plan.schema.json"
+  to = "https://encore-karaoke.yepgent.com/plan.schema.json"
+  status = 301
+
 [[redirects]]
   from = "/changelog.html"
   to = "/changelog/"

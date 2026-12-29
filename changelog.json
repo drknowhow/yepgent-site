@@ -2,8 +2,18 @@
   "schema": "yepgent-changelog/1",
   "url": "https://yepgent.com/changelog.json",
   "generated_at": "2026-12-29T12:00:00Z",
-  "current_version": "0.20",
+  "current_version": "0.21",
   "versions": [
+    {
+      "version": "0.21",
+      "date": "2026-12-29",
+      "label": "Encore moves to its own site",
+      "changes": [
+        "Encore and its event planner are at https://encore-karaoke.yepgent.com/, a pilot for approved accounts. /games/encore/ now describes the game and links there",
+        "The event plan schema moved to https://encore-karaoke.yepgent.com/plan.schema.json, and the old address redirects",
+        "The dashboard keeps its Karaoke tab for agent permissions"
+      ]
+    },
     {
       "version": "0.20",
       "date": "2026-12-29",
