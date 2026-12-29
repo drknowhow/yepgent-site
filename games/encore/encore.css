@@ -3,5 +3,5 @@
 .encore .invite>div{padding:2rem}
 .encore .invite h2{font:500 2rem/1.15 var(--serif);margin:0}
 .encore .invite p{color:var(--graphite);margin:.8rem 0}
-.encore .invite .btn{margin-top:.6rem}
+.encore .invite .ctas{margin-top:1.4rem}
 @media(max-width:700px){.encore .invite{grid-template-columns:minmax(0,1fr)}.encore .invite img{height:180px}}

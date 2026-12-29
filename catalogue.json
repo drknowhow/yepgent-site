@@ -276,6 +276,7 @@
       "cta": "About Encore",
       "image": "/games/art/encore.webp",
       "site": "https://encore-karaoke.yepgent.com/",
+      "partyBuilder": "https://encore-karaoke.yepgent.com/party",
       "planSchema": "https://encore-karaoke.yepgent.com/plan.schema.json",
       "agentGuide": "https://encore-karaoke.yepgent.com/#agents"
     }

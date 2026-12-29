@@ -286,8 +286,11 @@ function encorePage(cat) {
           <div>
             <h2>Play on Encore’s own site</h2>
             <p>Plan a party, open the stage on a shared screen and invite your guests there. Hosts and singers sign in with a Yepgent account.</p>
-            <p>Encore is a pilot, open to approved accounts for now.</p>
-            <a class="btn primary" href="${esc(g.site)}">Open Encore →</a>
+            <p>Encore is a pilot, open to approved accounts for now. It works best with every phone on the same Wi-Fi as the stage.</p>
+            <div class="ctas">
+              <a class="btn primary" href="${esc(g.site)}">Open Encore →</a>
+              <a class="btn line" href="${esc(g.partyBuilder)}">Party builder →</a>
+            </div>
           </div>
         </div>
       </div>
