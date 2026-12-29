@@ -16,6 +16,7 @@
 <link rel="alternate" type="application/feed+json" href="/blog/index.json" title="yepgent notebook">
 <!-- /fn:head -->
 <link rel="stylesheet" href="/dashboard/dashboard.css">
+<link rel="stylesheet" href="/games/encore/account.css">
 </head>
 <body>
 <!-- fn:header -->
@@ -143,6 +144,7 @@
             <button type="button" class="d5-tab is-active" data-tab="overview" aria-pressed="true">Overview</button>
             <button type="button" class="d5-tab" data-tab="subscription" aria-pressed="false">Subscription</button>
             <button type="button" class="d5-tab" data-tab="profile" aria-pressed="false">Profile</button>
+            <button type="button" class="d5-tab" data-tab="karaoke" aria-pressed="false">Karaoke</button>
             <button type="button" class="d5-tab" data-tab="science" aria-pressed="false">Science</button>
             <button type="button" class="d5-tab" data-tab="reading" aria-pressed="false">Reading History</button>
             <button type="button" class="d5-tab" data-tab="settings" aria-pressed="false">Settings</button>
@@ -174,6 +176,15 @@
                 <div class="d5-btn-stack">
                   <button type="button" id="signout-btn" class="btn line">Sign out</button>
                 </div>
+              </article>
+
+              <article class="card d5-card" data-cat="overview karaoke">
+                <header class="d5-card-head">
+                  <h2 class="d5-card-title">Karaoke · Connected agents</h2>
+                </header>
+                <p>Open your Encore stage and choose <b>Yepgent account → Connected agents</b> to pair an MCP assistant. You can change its karaoke permissions or revoke access here.</p>
+                <div id="encoreGrantList" aria-live="polite"></div>
+                <p><a href="/games/encore/">Plan an Encore event →</a></p>
               </article>
 
               <!-- Subscription -->

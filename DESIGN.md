@@ -96,7 +96,7 @@ the template disagree.
 
 | Page | Source |
 |---|---|
-| `/`, `/projects/`, `/games/`, `/games/zttack/`, `/experiments/` | `catalogue.json` |
+| `/`, `/projects/`, `/games/`, `/games/zttack/`, `/games/encore/`, `/experiments/` | `catalogue.json` |
 | each project's `version`, `released` and `pushed` in `catalogue.json` | GitHub releases and PyPI, refreshed at deploy by `scripts/refresh-catalogue.mjs` |
 | `/blog/` (notebook index) and each entry's margin, earlier/later links | `blog/index.json` |
 | `/dl/` wheel list and checksum | files in `dl/` and `dl/SHA256SUMS.txt` |
@@ -166,6 +166,13 @@ forwards every path on it into `/scientist/`.
   here; republish. Only PlotPick's video in `media/` is added by hand.
 
 ## Decisions log
+
+- **2026-12-29** — Encore added to Games. The game runs on the organizer's own
+  computer, so this site holds only its event planner and account surface. The
+  planner opens for signed-in accounts and keeps its form in the browser.
+  Agent permissions live in the account's `preferences.encoreAgents`, which
+  the Encore host reads through `/api/me`. The host keeps a copy of
+  `games/encore/permissions.js`, so change both.
 
 - **2026-12-24** — Zttack added to Games. It is a Windows game with no public
   download, so its card leads to a page on this site instead of a playable

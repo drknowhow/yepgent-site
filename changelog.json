@@ -1,9 +1,19 @@
 {
   "schema": "yepgent-changelog/1",
   "url": "https://yepgent.com/changelog.json",
-  "generated_at": "2026-12-24T10:45:00Z",
-  "current_version": "0.19",
+  "generated_at": "2026-12-29T12:00:00Z",
+  "current_version": "0.20",
   "versions": [
+    {
+      "version": "0.20",
+      "date": "2026-12-29",
+      "label": "Encore joins the games, with a karaoke event planner",
+      "changes": [
+        "New /games/encore/ page: an event planner for signed-in accounts that saves a plan file for the Encore host. The game itself runs on the organizer's computer",
+        "Dashboard has a Karaoke tab to change or revoke what each connected agent may do",
+        "Agents can draft an event with /games/encore/plan.schema.json"
+      ]
+    },
     {
       "version": "0.19",
       "date": "2026-12-24",
