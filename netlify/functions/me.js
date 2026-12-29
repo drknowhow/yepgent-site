@@ -44,12 +44,17 @@ async function handleGet(user) {
     const insert = { user_id: user.user_id, email: user.email, signup_source: 'yepgent.com' };
     const { data: created, error: insertErr } = await admin
       .from('accounts').insert(insert).select('*').single();
-    if (insertErr) {
+    account = created;
+    if (insertErr?.code === '23505') {
+      // Two first requests at once: the other one created the row, so use it.
+      ({ data: account } = await admin
+        .from('accounts').select('*').eq('user_id', user.user_id).maybeSingle());
+    }
+    if (!account) {
       console.error('[me:get] account create failed:', insertErr);
       return json({ error: 'storage_error' }, { status: 500 });
     }
-    account = created;
-    if (user.email) {
+    if (!insertErr && user.email) {
       await admin.from('email_subscribers')
         .update({ user_id: user.user_id })
         .eq('email_lower', user.email.toLowerCase())
