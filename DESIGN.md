@@ -167,6 +167,12 @@ forwards every path on it into `/scientist/`.
 
 ## Decisions log
 
+- **2026-12-29** — Encore has its own site, `encore-karaoke.yepgent.com`, with
+  the event planner, plan schema and agent guide. This site only describes the
+  game and links there; do not add a planner here again. The dashboard keeps
+  the Karaoke tab, because agent permissions are account settings. This
+  replaces the planner part of the entry below.
+
 - **2026-12-29** — Encore added to Games. The game runs on the organizer's own
   computer, so this site holds only its event planner and account surface. The
   planner opens for signed-in accounts and keeps its form in the browser.

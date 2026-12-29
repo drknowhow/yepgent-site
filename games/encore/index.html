@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Encore · Karaoke · yepgent</title>
-<meta name="description" content="A karaoke night with a shared screen and phones for microphones. Plan a private party or an open mic. Guests can add songs, sing duets and earn awards.">
+<meta name="description" content="A karaoke night with a shared screen and phones for microphones. Host a private party or an open mic. Guests can add songs, sing duets and earn awards.">
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var t=localStorage.getItem('yep_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -15,13 +15,13 @@
 <link rel="canonical" href="https://yepgent.com/games/encore/">
 <link rel="alternate" type="application/json" href="/catalogue.json" title="yepgent catalogue">
 <meta property="og:title" content="Encore · Karaoke · yepgent">
-<meta property="og:description" content="A karaoke night with a shared screen and phones for microphones. Plan a private party or an open mic. Guests can add songs, sing duets and earn awards.">
+<meta property="og:description" content="A karaoke night with a shared screen and phones for microphones. Host a private party or an open mic. Guests can add songs, sing duets and earn awards.">
 <meta property="og:url" content="https://yepgent.com/games/encore/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="yepgent">
 <meta property="og:image" content="https://yepgent.com/games/art/encore.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/games/encore/planner.css">
+<link rel="stylesheet" href="/games/encore/encore.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -69,55 +69,18 @@
         <span><a href="/games/">games</a></span>
         <span>32 guests</span>
         <span>12 microphones</span>
-        <span><a href="#agents">agent guide ↓</a></span>
+        <span><a href="#agents">for agents ↓</a></span>
       </aside>
       <div>
         <h1 id="h1" class="page-h1">Encore, <em>karaoke together.</em></h1>
         <p class="sub">The TV carries the words. Each phone becomes a microphone. Sing solo, pick a duet partner or bring twelve voices on stage at once.</p>
-        <section id="account-required">
-          <img src="/games/art/encore.webp" alt="Karaoke at sunset">
-          <div><h2>Join with Yepgent</h2>
-          <p>Hosts and singers need a Yepgent account, including for public events. A private event also requires an invitation. The game runs on the host’s own computer and has no public download yet.</p>
-          <a href="/dashboard/">Sign in or create an account →</a></div>
-        </section>
-        <div class="night" hidden>
-          <form id="planner">
-            <h2>Plan a night</h2>
-            <label>Event name<input name="title" maxlength="64" required placeholder="Friday night sing-off"></label>
-            <div class="pair">
-              <label>When<input name="when" maxlength="80" placeholder="Friday at 8"></label>
-              <label>Where<input name="venue" maxlength="100" placeholder="Living room"></label>
-            </div>
-            <div class="pair">
-              <label>Theme<select name="theme"><option value="neon">Neon nights</option><option value="sunset">Golden disco</option><option value="tide">Ocean glow</option><option value="cosmic">Cosmic pop</option></select></label>
-              <label>Access<select name="access"><option value="private">Invitation only</option><option value="public">Open room</option></select></label>
-            </div>
-            <label>Guest names, one per line<textarea rows="3" name="guests" placeholder="Alex&#10;Rory"></textarea></label>
-            <label>Note for guests<textarea rows="2" name="details" maxlength="360" placeholder="Come dressed as your favourite decade."></textarea></label>
-            <h3>Opening songs</h3>
-            <p>Try a built-in track or add a song title. Only attach karaoke videos you have permission to play.</p>
-            <div id="originals"></div>
-            <label>Song title<input name="song" maxlength="80" placeholder="Title in the host’s songbook"></label>
-            <label>YouTube link (optional)<input name="video" type="url" placeholder="https://youtu.be/…"></label>
-            <button id="append" type="button">+ Add song</button>
-            <p id="feedback" role="status"></p>
-            <button class="save">Download event plan ↓</button>
-          </form>
-          <div class="preview">
-            <div class="ticket" data-theme="neon">
-              <img src="/games/art/encore.webp" alt="A singer under a bright pink sunset over the city">
-              <div class="copy">
-                <small id="stamp"></small>
-                <h2 id="name"></h2>
-                <p id="date"></p>
-                <p id="note"></p>
-                <div class="stub"><small id="count"></small><ol id="set"></ol></div>
-              </div>
-            </div>
-            <h3>Taking the stage</h3>
-            <p>You need an Encore host to run the game. The host runs on the organizer’s own computer and has no public download yet. On its stage screen choose <b>Start event → Import a Yepgent or agent plan</b> and select your file. Review the details, start the event and share guest links.</p>
-            <p>The form stays in this browser. The downloaded file includes your guest names. Saving it does not publish the event or send invitations.</p>
-            <p>Already invited? Use the link your host sent you to add songs or join the room.</p>
+        <div class="invite">
+          <img src="/games/art/encore.webp" alt="A singer under a bright pink sunset over the city" width="640" height="400">
+          <div>
+            <h2>Play on Encore’s own site</h2>
+            <p>Plan a party, open the stage on a shared screen and invite your guests there. Hosts and singers sign in with a Yepgent account.</p>
+            <p>Encore is a pilot, open to approved accounts for now.</p>
+            <a class="btn primary" href="https://encore-karaoke.yepgent.com/">Open Encore →</a>
           </div>
         </div>
       </div>
@@ -126,19 +89,15 @@
       <aside class="margin">
         <span class="sec">¶</span>
         <span>for agents</span>
-        <span>encore/1</span>
       </aside>
       <div>
         <h2 id="agent-title">Help plan a set.</h2>
-        <p>Use the <a href="/games/encore/plan.schema.json">event plan schema</a> to draft a private event. Return the file as <code>night.encore.json</code> for the host to review. Include guest names only with permission. A song title can stand alone until the host matches it to a backing track.</p>
-        <p>On an Encore host, connect the local MCP server with <code>node agent.mjs</code> in the game directory. Call <code>encore_request_pairing</code> and give the code to the signed-in host. They choose your permissions and expiry in Connected agents.</p>
-        <p>After approval, <code>encore_event</code> lists approved songs and <code>encore_suggest_songs</code> submits suggestions for review. With draft permission, use <code>encore_draft</code> to prepare a plan. The account owner can revoke permissions from the dashboard. The host controls invitations, access and playback.</p>
+        <p>Agents can draft an event for the host to review. The <a href="https://encore-karaoke.yepgent.com/#agents">agent guide</a> and the <a href="https://encore-karaoke.yepgent.com/plan.schema.json">event plan schema</a> are on Encore’s site.</p>
+        <p>An account owner can change or revoke an agent’s karaoke permissions in the <a href="/dashboard/">dashboard</a>.</p>
       </div>
     </section>
   </div>
 </main>
-<script src="/js/config.js"></script>
-<script type="module" src="/games/encore/access.js"></script>
 <footer class="foot">
   <div class="wrap">
     <span>© 2026 yepgent · <a href="/catalogue.json">catalogue.json</a> · <a href="https://github.com/drknowhow/yepgent-site">source</a></span>

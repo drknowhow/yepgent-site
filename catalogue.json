@@ -270,13 +270,14 @@
       "name": "Encore",
       "url": "/games/encore/",
       "summary": "A karaoke night with a shared screen and phones for microphones.",
-      "details": "Plan a private party or an open mic. Guests can add songs, sing duets and earn awards.",
+      "details": "Host a private party or an open mic. Guests can add songs, sing duets and earn awards.",
       "platform": "32 guests, up to 12 live mics",
-      "status": "hosted by the organizer",
-      "cta": "Plan a karaoke night",
+      "status": "pilot",
+      "cta": "About Encore",
       "image": "/games/art/encore.webp",
-      "planSchema": "/games/encore/plan.schema.json",
-      "agentGuide": "/games/encore/#agents"
+      "site": "https://encore-karaoke.yepgent.com/",
+      "planSchema": "https://encore-karaoke.yepgent.com/plan.schema.json",
+      "agentGuide": "https://encore-karaoke.yepgent.com/#agents"
     }
   ],
   "experiments": [

@@ -261,90 +261,51 @@ export function gameFigs(games, firstFig = 1) {
               <h3>${esc(g.name)}</h3>
               <p>${esc(g.summary)} ${esc(g.details)}</p>
               <span class="go">${esc(g.cta)} →</span>
-            </a>${g.agentGuide ? `\n            <p class="aside"><a href="${esc(g.agentGuide)}">Plan with an agent →</a></p>` : ''}${g.agents ? `\n            <p class="aside">Agents can play too: <a href="${esc(g.agents)}">connect over MCP</a>.</p>` : ''}
+            </a>${g.site ? `\n            <p class="aside"><a href="${esc(g.site)}">Open ${esc(new URL(g.site).host)} →</a></p>` : ''}${g.agents ? `\n            <p class="aside">Agents can play too: <a href="${esc(g.agents)}">connect over MCP</a>.</p>` : ''}
           </div>`).join('\n          ')}
         </div>`;
 }
 
+// Information only: the game and its event planner live on Encore's own site.
 function encorePage(cat) {
   const g = cat.games.find((x) => x.id === 'encore');
   return head({
     title: 'Encore · Karaoke · yepgent', path: g.url,
     description: g.summary + ' ' + g.details, image: g.image,
-    extra: '<link rel="stylesheet" href="/games/encore/planner.css">\n',
+    extra: '<link rel="stylesheet" href="/games/encore/encore.css">\n',
   }) + header('/games/') + `
 <main id="main" class="encore">
   <div class="wrap">
     <section class="entry" aria-labelledby="h1">
-      ${margin(['§2', '<a href="/games/">games</a>', '32 guests', '12 microphones', '<a href="#agents">agent guide ↓</a>'])}
+      ${margin(['§2', '<a href="/games/">games</a>', '32 guests', '12 microphones', '<a href="#agents">for agents ↓</a>'])}
       <div>
         <h1 id="h1" class="page-h1">Encore, <em>karaoke together.</em></h1>
         <p class="sub">The TV carries the words. Each phone becomes a microphone. Sing solo, pick a duet partner or bring twelve voices on stage at once.</p>
-        <section id="account-required">
-          <img src="${esc(g.image)}" alt="Karaoke at sunset">
-          <div><h2>Join with Yepgent</h2>
-          <p>Hosts and singers need a Yepgent account, including for public events. A private event also requires an invitation. The game runs on the host’s own computer and has no public download yet.</p>
-          <a href="/dashboard/">Sign in or create an account →</a></div>
-        </section>
-        <div class="night" hidden>
-          <form id="planner">
-            <h2>Plan a night</h2>
-            <label>Event name<input name="title" maxlength="64" required placeholder="Friday night sing-off"></label>
-            <div class="pair">
-              <label>When<input name="when" maxlength="80" placeholder="Friday at 8"></label>
-              <label>Where<input name="venue" maxlength="100" placeholder="Living room"></label>
-            </div>
-            <div class="pair">
-              <label>Theme<select name="theme"><option value="neon">Neon nights</option><option value="sunset">Golden disco</option><option value="tide">Ocean glow</option><option value="cosmic">Cosmic pop</option></select></label>
-              <label>Access<select name="access"><option value="private">Invitation only</option><option value="public">Open room</option></select></label>
-            </div>
-            <label>Guest names, one per line<textarea rows="3" name="guests" placeholder="Alex&#10;Rory"></textarea></label>
-            <label>Note for guests<textarea rows="2" name="details" maxlength="360" placeholder="Come dressed as your favourite decade."></textarea></label>
-            <h3>Opening songs</h3>
-            <p>Try a built-in track or add a song title. Only attach karaoke videos you have permission to play.</p>
-            <div id="originals"></div>
-            <label>Song title<input name="song" maxlength="80" placeholder="Title in the host’s songbook"></label>
-            <label>YouTube link (optional)<input name="video" type="url" placeholder="https://youtu.be/…"></label>
-            <button id="append" type="button">+ Add song</button>
-            <p id="feedback" role="status"></p>
-            <button class="save">Download event plan ↓</button>
-          </form>
-          <div class="preview">
-            <div class="ticket" data-theme="neon">
-              <img src="${esc(g.image)}" alt="A singer under a bright pink sunset over the city">
-              <div class="copy">
-                <small id="stamp"></small>
-                <h2 id="name"></h2>
-                <p id="date"></p>
-                <p id="note"></p>
-                <div class="stub"><small id="count"></small><ol id="set"></ol></div>
-              </div>
-            </div>
-            <h3>Taking the stage</h3>
-            <p>You need an Encore host to run the game. The host runs on the organizer’s own computer and has no public download yet. On its stage screen choose <b>Start event → Import a Yepgent or agent plan</b> and select your file. Review the details, start the event and share guest links.</p>
-            <p>The form stays in this browser. The downloaded file includes your guest names. Saving it does not publish the event or send invitations.</p>
-            <p>Already invited? Use the link your host sent you to add songs or join the room.</p>
+        <div class="invite">
+          <img src="${esc(g.image)}" alt="A singer under a bright pink sunset over the city" width="640" height="400">
+          <div>
+            <h2>Play on Encore’s own site</h2>
+            <p>Plan a party, open the stage on a shared screen and invite your guests there. Hosts and singers sign in with a Yepgent account.</p>
+            <p>Encore is a pilot, open to approved accounts for now.</p>
+            <a class="btn primary" href="${esc(g.site)}">Open Encore →</a>
           </div>
         </div>
       </div>
     </section>
     <section id="agents" class="entry" aria-labelledby="agent-title">
-      ${margin(['¶', 'for agents', 'encore/1'])}
+      ${margin(['¶', 'for agents'])}
       <div>
         <h2 id="agent-title">Help plan a set.</h2>
-        <p>Use the <a href="${esc(g.planSchema)}">event plan schema</a> to draft a private event. Return the file as <code>night.encore.json</code> for the host to review. Include guest names only with permission. A song title can stand alone until the host matches it to a backing track.</p>
-        <p>On an Encore host, connect the local MCP server with <code>node agent.mjs</code> in the game directory. Call <code>encore_request_pairing</code> and give the code to the signed-in host. They choose your permissions and expiry in Connected agents.</p>
-        <p>After approval, <code>encore_event</code> lists approved songs and <code>encore_suggest_songs</code> submits suggestions for review. With draft permission, use <code>encore_draft</code> to prepare a plan. The account owner can revoke permissions from the dashboard. The host controls invitations, access and playback.</p>
+        <p>Agents can draft an event for the host to review. The <a href="${esc(g.agentGuide)}">agent guide</a> and the <a href="${esc(g.planSchema)}">event plan schema</a> are on Encore’s site.</p>
+        <p>An account owner can change or revoke an agent’s karaoke permissions in the <a href="/dashboard/">dashboard</a>.</p>
       </div>
     </section>
   </div>
-</main>
-<script src="/js/config.js"></script>
-<script type="module" src="/games/encore/access.js"></script>` + footer(cat.updated.slice(0, 4));
+</main>` + footer(cat.updated.slice(0, 4));
 }
 
 function gamesPage(cat) {
-  return head({ title: 'Games · yepgent', description: 'Explore Stillspace, FluxDots, ImmunY and Zttack, or plan an Encore karaoke night with friends.', path: '/games/' })
+  return head({ title: 'Games · yepgent', description: 'Explore Stillspace, FluxDots, ImmunY and Zttack, or read about Encore, karaoke with phones for microphones.', path: '/games/' })
     + header('/games/') + `
 <main id="main">
   <div class="wrap">
@@ -690,7 +651,7 @@ function homePage(cat, feed) {
       ${margin(['§2', 'games', `Fig. 2–${1 + g}`, '<span class="wide">three run in the browser</span>'])}
       <div>
         <h2 id="h-games">Games, <em>to wander, duel and learn.</em></h2>
-        <p class="sub">Built alongside the tools. Three open in the browser. Zttack is in development for Windows. Plan a karaoke night with Encore.</p>
+        <p class="sub">Built alongside the tools. Three open in the browser. Zttack is in development for Windows. Encore turns phones into karaoke microphones.</p>
         ${gameFigs(cat.games, 2)}
       </div>
     </section>
