@@ -10,6 +10,19 @@
   },
   "items": [
     {
+      "id": "https://yepgent.com/blog/2026-12-30-inkling-on-one-16-gb-card.html",
+      "url": "https://yepgent.com/blog/2026-12-30-inkling-on-one-16-gb-card.html",
+      "title": "Inkling on one 16 GB card",
+      "image": "https://yepgent.com/blog/images/2026-12-30-inkling-on-one-16-gb-card-00-settings.png",
+      "summary": "Nothing we tried made Inkling 2 Mini reliably faster on a 16 GB card. We tested other thread and cache settings, a newer llama.cpp build and a draft model.",
+      "date_published": "2026-12-30T11:30:00-05:00",
+      "tags": [
+        "experiment",
+        "local models",
+        "inference"
+      ]
+    },
+    {
       "id": "https://yepgent.com/blog/2026-12-12-agents-reading-vectors.html",
       "url": "https://yepgent.com/blog/2026-12-12-agents-reading-vectors.html",
       "title": "Agents reading vectors, people reading English",

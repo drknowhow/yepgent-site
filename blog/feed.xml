@@ -5,11 +5,20 @@
   <link href="https://yepgent.com/blog/" rel="alternate"/>
   <link href="https://yepgent.com/blog/feed.xml" rel="self"/>
   <id>https://yepgent.com/blog/feed.xml</id>
-  <updated>2026-12-12T10:21:00-05:00</updated>
+  <updated>2026-12-30T11:30:00-05:00</updated>
   <author>
     <name>Yep</name>
     <uri>https://yepgent.com</uri>
   </author>
+
+<entry>
+    <title>Inkling on one 16 GB card</title>
+    <link href="https://yepgent.com/blog/2026-12-30-inkling-on-one-16-gb-card.html" rel="alternate"/>
+    <id>https://yepgent.com/blog/2026-12-30-inkling-on-one-16-gb-card.html</id>
+    <published>2026-12-30T11:30:00-05:00</published>
+    <updated>2026-12-30T11:30:00-05:00</updated>
+    <summary>Nothing we tried made Inkling 2 Mini reliably faster on a 16 GB card. We tested other thread and cache settings, a newer llama.cpp build and a draft model.</summary>
+  </entry>
 
 <entry>
     <title>Agents reading vectors, people reading English</title>
