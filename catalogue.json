@@ -353,6 +353,23 @@
           { "label": "cost", "value": 0.76, "text": "76", "tone": "specimen", "baseline": true }
         ]
       }
+    },
+    {
+      "id": "inkling-16gb",
+      "title": "Can a 16 GB card run Inkling 2 Mini any faster?",
+      "method": "One RTX 5060 Ti, one 4-bit model file, a 32,768-token context. Thread and cache settings, a newer llama.cpp build and a draft model, first one launch each, then the best challenger against the current settings in three alternating launches. Every launch had to pass a tool call and a long-prompt check.",
+      "result": "No reliable difference. The best challenger reached **49.2** tokens a second against **48.3**, while launches of the same settings differed by 9 to 11%. The draft model had nothing accepted on our build. On a newer build it worked, and its best gain was 4.8% in a single launch.",
+      "change": "Nothing. The current settings stay, without a draft model.",
+      "link": {"url": "/blog/2026-12-30-inkling-on-one-16-gb-card.html", "label": "Full write-up"},
+      "figure": {
+        "caption": "tokens a second (higher is better)",
+        "ticks": [[0, "0"], [0.5, "30"], [1, "60"]],
+        "rows": [
+          {"label": "current", "value": 0.805, "text": "48.3", "tone": "specimen"},
+          {"label": "earlier", "value": 0.82, "text": "49.2", "tone": "neutral"},
+          {"label": "target", "value": 0.917, "text": "55", "tone": "pen", "gap": true}
+        ]
+      }
     }
   ],
   "tools": [

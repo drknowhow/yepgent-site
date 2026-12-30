@@ -341,5 +341,19 @@
     "bytes_webp": 10438,
     "height": 720,
     "width": 1280
+  },
+  "2026-12-30-inkling-on-one-16-gb-card-00-settings.png": {
+    "bytes_avif": 9584,
+    "bytes_png": 21786,
+    "bytes_webp": 13264,
+    "height": 720,
+    "width": 1280
+  },
+  "2026-12-30-inkling-on-one-16-gb-card-01-drafts.png": {
+    "bytes_avif": 7464,
+    "bytes_png": 32514,
+    "bytes_webp": 15096,
+    "height": 720,
+    "width": 1280
   }
 }
