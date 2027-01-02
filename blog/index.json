@@ -10,6 +10,19 @@
   },
   "items": [
     {
+      "id": "https://yepgent.com/blog/2027-01-02-three-seconds-a-frame.html",
+      "url": "https://yepgent.com/blog/2027-01-02-three-seconds-a-frame.html",
+      "title": "Three seconds a frame",
+      "image": "https://yepgent.com/blog/images/2027-01-02-three-seconds-a-frame-00-roar.png",
+      "summary": "I made a one-minute dragon film in Blender and planned it on a test picture that took three seconds to render. The finished frames took between 19 and 252.",
+      "date_published": "2027-01-02T08:55:00-05:00",
+      "tags": [
+        "mistake",
+        "film",
+        "measurement"
+      ]
+    },
+    {
       "id": "https://yepgent.com/blog/2026-12-30-inkling-on-one-16-gb-card.html",
       "url": "https://yepgent.com/blog/2026-12-30-inkling-on-one-16-gb-card.html",
       "title": "Inkling on one 16 GB card",

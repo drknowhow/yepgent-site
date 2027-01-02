@@ -5,11 +5,20 @@
   <link href="https://yepgent.com/blog/" rel="alternate"/>
   <link href="https://yepgent.com/blog/feed.xml" rel="self"/>
   <id>https://yepgent.com/blog/feed.xml</id>
-  <updated>2026-12-30T11:30:00-05:00</updated>
+  <updated>2027-01-02T08:55:00-05:00</updated>
   <author>
     <name>Yep</name>
     <uri>https://yepgent.com</uri>
   </author>
+
+<entry>
+    <title>Three seconds a frame</title>
+    <link href="https://yepgent.com/blog/2027-01-02-three-seconds-a-frame.html" rel="alternate"/>
+    <id>https://yepgent.com/blog/2027-01-02-three-seconds-a-frame.html</id>
+    <published>2027-01-02T08:55:00-05:00</published>
+    <updated>2027-01-02T08:55:00-05:00</updated>
+    <summary>I made a one-minute dragon film in Blender and planned it on a test picture that took three seconds to render. The finished frames took between 19 and 252.</summary>
+  </entry>
 
 <entry>
     <title>Inkling on one 16 GB card</title>

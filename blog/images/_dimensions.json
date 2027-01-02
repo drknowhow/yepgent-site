@@ -355,5 +355,26 @@
     "bytes_webp": 15096,
     "height": 720,
     "width": 1280
+  },
+  "2027-01-02-three-seconds-a-frame-00-roar.png": {
+    "bytes_avif": 29413,
+    "bytes_png": 802272,
+    "bytes_webp": 45264,
+    "height": 536,
+    "width": 1280
+  },
+  "2027-01-02-three-seconds-a-frame-01-poster.png": {
+    "bytes_avif": 22130,
+    "bytes_png": 629567,
+    "bytes_webp": 36080,
+    "height": 536,
+    "width": 1280
+  },
+  "2027-01-02-three-seconds-a-frame-02-fire.png": {
+    "bytes_avif": 33969,
+    "bytes_png": 729299,
+    "bytes_webp": 57036,
+    "height": 536,
+    "width": 1280
   }
 }
